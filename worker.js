@@ -526,7 +526,7 @@ export default {
         }, 429);
       }
 
-      let model = "google/gemini-2.5-flash";
+      let model = "openrouter/free";
       let systemPrompt =
         "You are BZAT.ai, a professional AI content creator. Produce original, useful, accurate and well-structured content.";
 
