@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -63,7 +64,7 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 <body>
 <header><div class="container nav">
 <a href="#home" class="logo">BZAT<span>.ai</span></a>
-<nav class="navlinks"><a href="#tools">AI Tools</a><a href="#studio">Creator Studio</a><a href="#rewards">Rewards</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
+<nav class="navlinks"><a href="#tools">AI Tools</a><a href="#studio">Creator Studio</a><a href="#team">AI Team</a><a href="#rewards">Rewards</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
 <div class="nav-actions"><button class="btn secondary smallbtn" id="navLogin" onclick="openAuth('login')">Sign In</button><button class="btn primary smallbtn" id="navSignup" onclick="openAuth('signup')">Create Account</button><button class="btn secondary smallbtn hidden" id="navDashboard" onclick="document.querySelector('#account').scrollIntoView()">My Account</button></div>
 </div></header>
 <main>
@@ -104,6 +105,38 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 </div>
 </div>
 </div></div></section>
+
+<!-- NEW: BZAT.ai VIRTUAL AI TEAM -->
+<section id="team"><div class="container">
+<div class="section-title"><h2>BZAT.ai AI Team</h2><p>Your virtual business team. Give one task and receive a coordinated report from five AI specialists.</p></div>
+<div class="card studiobox">
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
+<div class="output"><h4>🧭 AI Manager</h4><p>Plans priorities, workflow and business strategy.</p></div>
+<div class="output"><h4>✍️ Content Writer</h4><p>Creates articles, posts, scripts and customer content.</p></div>
+<div class="output"><h4>📣 Marketing Manager</h4><p>Develops campaigns, audiences and promotion ideas.</p></div>
+<div class="output"><h4>🔎 SEO Specialist</h4><p>Suggests keywords, titles and search improvements.</p></div>
+<div class="output"><h4>💬 Customer Support</h4><p>Prepares customer replies, FAQs and support guidance.</p></div>
+</div>
+<div id="teamSignedOut" class="accountbar" style="margin-top:20px">
+<div><h3>Sign in to access your AI Team</h3><p class="accountinfo">Your creator account is required to request a team report.</p></div>
+<button class="btn primary" onclick="openAuth('login')">Sign In</button>
+</div>
+<div id="teamSignedIn" class="hidden">
+<div class="formgroup" style="margin-top:22px">
+<label for="teamTask">What should your AI Team work on?</label>
+<textarea id="teamTask" maxlength="12000" placeholder="Example: Plan the launch of a new product in Pakistan. Prepare a marketing strategy, social media content, SEO keywords and customer FAQs."></textarea>
+</div>
+<button class="btn primary" id="teamBtn" onclick="runVirtualTeam()">Ask My AI Team</button>
+<div id="teamLoading" class="loading">Your AI Team is working on the report…</div>
+<div id="teamStatus" class="status" role="status"></div>
+<div id="teamReportWrap" class="output" style="display:none;margin-top:18px">
+<div class="toolbar"><h3>AI Team Business Report</h3><button class="copybtn" onclick="copyTeamReport()">Copy Report</button></div>
+<p id="teamReport" class="result" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+</div>
+</div>
+<div class="notice">Important: This is a coordinated AI assistant, not autonomous employees. It provides advice and draft content. It does not independently publish posts, contact customers, spend money or perform external business actions.</div>
+</div>
+</div></section>
 
 <section id="image"><div class="container">
 <div class="section-title"><h2>AI Image Creator</h2><p>Generate an image using the authenticated BZAT.ai AI API.</p></div>
@@ -160,6 +193,7 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 <details><summary>Are paid plans available?</summary><p>Not yet. Pricing cards are informational only. No payment is collected on this website.</p></details>
 <details><summary>Can I generate downloadable AI images?</summary><p>Image generation uses the image action available in the BZAT.ai content API. Availability depends on the configured model and provider response.</p></details>
 <details><summary>Are BZAT Rewards active?</summary><p>No. The rewards programme is planned, but referral tracking, points and payouts have not been implemented.</p></details>
+<details><summary>What does the AI Team do?</summary><p>The AI Team generates one coordinated business report from five specialist perspectives. It does not independently execute business actions.</p></details>
 </div></div></section>
 </main>
 <footer><div class="container footergrid"><div><strong style="color:var(--green)">BZAT.ai</strong><p>© <span id="year"></span> BZAT.ai. Create Once. Publish Everywhere.</p></div><div>Built for creators · <a href="#home">Back to top ↑</a></div></div></footer>
@@ -250,6 +284,8 @@ function updateAuthUI(){
   document.getElementById("navDashboard").classList.toggle("hidden",!signed);
   document.getElementById("studioSignedOut").classList.toggle("hidden",signed);
   document.getElementById("studioSignedIn").classList.toggle("hidden",!signed);
+  document.getElementById("teamSignedOut").classList.toggle("hidden",signed);
+  document.getElementById("teamSignedIn").classList.toggle("hidden",!signed);
   document.getElementById("accountEmpty").classList.toggle("hidden",signed);
   document.getElementById("accountPanel").classList.toggle("hidden",!signed);
   if(signed){
@@ -331,6 +367,73 @@ async function copyResult(){
   try{await navigator.clipboard.writeText(text);setStatus("generateStatus","Result copied to clipboard.","ok");}
   catch(e){setStatus("generateStatus","Copy is unavailable in this browser. Select and copy the result manually.","error");}
 }
+
+/* NEW: COORDINATED VIRTUAL AI TEAM */
+async function runVirtualTeam(){
+  if(!currentUser||!getToken()){openAuth("login");return;}
+  const task=document.getElementById("teamTask").value.trim();
+  if(!task){setStatus("teamStatus","Please describe the task for your AI Team.","error");return;}
+  const reportWrap=document.getElementById("teamReportWrap");
+  const report=document.getElementById("teamReport");
+  reportWrap.style.display="none";
+  report.textContent="";
+  setBusy("teamBtn","teamLoading",true,"Ask My AI Team");
+  setStatus("teamStatus","Your five AI specialists are preparing one coordinated report…");
+  const teamPrompt=`Act as a coordinated virtual business team supporting the founder of BZAT.ai. Analyze the task and produce a practical, specific report. Do not claim to have performed external actions or accessed live data. Clearly label assumptions and avoid invented statistics.
+
+USER TASK:
+${task}
+
+Write the report using these exact sections:
+
+1. AI MANAGER
+Clarify the goal, priorities, risks and recommended workflow.
+
+2. CONTENT WRITER
+Provide ready-to-use content or drafts relevant to the task.
+
+3. MARKETING MANAGER
+Suggest target audience, positioning, channels and a practical campaign.
+
+4. SEO SPECIALIST
+Provide search intent, keyword ideas, title, meta description and on-page recommendations where relevant.
+
+5. CUSTOMER SUPPORT
+Provide likely customer questions and helpful response drafts.
+
+6. CEO BRIEFING
+Summarize the best decision and explain why.
+
+7. NEXT STEPS
+List concrete actions in priority order. Distinguish recommendations from actions that the founder must personally perform.
+
+Use clear headings, useful detail and the user's language where appropriate.`;
+  try{
+    const data=await apiRequest({action:"writing",prompt:teamPrompt});
+    const output=typeof data.output==="string"?data.output:JSON.stringify(data.output,null,2);
+    report.textContent=output||"The AI Team returned an empty report.";
+    reportWrap.style.display="block";
+    if(data.usage)renderUsage(data.usage,data.trial);
+    setStatus("teamStatus","Your AI Team report is ready. Review it before taking action.","ok");
+    await loadAccount();
+  }catch(error){
+    setStatus("teamStatus",error.message,"error");
+    if(/login|unauthorized/i.test(error.message)){removeToken();currentUser=null;updateAuthUI();}
+  }finally{
+    setBusy("teamBtn","teamLoading",false,"Ask My AI Team");
+  }
+}
+async function copyTeamReport(){
+  const value=document.getElementById("teamReport").textContent;
+  if(!value)return;
+  try{
+    await navigator.clipboard.writeText(value);
+    setStatus("teamStatus","AI Team report copied to clipboard.","ok");
+  }catch(e){
+    setStatus("teamStatus","Copy is unavailable in this browser. Select and copy the report manually.","error");
+  }
+}
+
 async function generateImage(){
   if(!currentUser||!getToken()){openAuth("login");return;}
   const prompt=document.getElementById("imagePrompt").value.trim();
