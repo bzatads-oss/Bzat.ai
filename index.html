@@ -143,7 +143,7 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 <div class="card imagebox">
 <div class="formgroup"><label for="imagePrompt">Image Prompt</label><textarea id="imagePrompt" placeholder="A futuristic creator studio, cinematic lighting, premium editorial composition…"></textarea></div>
 <div class="formgroup"><label for="aspectRatio">Aspect Ratio</label><select id="aspectRatio"><option value="1:1">1:1 — Square</option><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Reels / Shorts</option></select></div>
-<button class="btn primary" id="imageBtn" onclick="generateImage()">Generate AI Image</button>
+<div id="imageLoading" class="loading">Generating your image…</div>
 <div id="imageStatus" class="status" role="status"></div>
 <div id="imagePreview" class="preview">Your generated image will appear here.</div><div class="btnrow" id="imageDownloadRow" style="display:none;justify-content:flex-start"><a id="imageDownload" class="btn secondary" download="bzat-ai-image.png">⬇ Download Image</a></div>
 </div></div></section>
