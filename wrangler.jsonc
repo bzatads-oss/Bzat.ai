@@ -1,0 +1,14 @@
+
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bzat-ai-api-2",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-31",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bzat-ai-users",
+      "database_id": "bed6d586-823d-48bb-b9ed-78633f044c44"
+    }
+  ]
+}
