@@ -256,7 +256,6 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 <h4>✍️ Content Writer</h4>
 <p>Creates articles, posts, scripts and customer content.</p>
 </button>
-
 <button type="button" class="output team-specialist" onclick="selectTeamAssistant('marketing')">
 <h4>📣 Marketing Manager</h4>
 <p>Develops campaigns, audiences and promotion ideas.</p>
@@ -544,6 +543,163 @@ The 20-day trial and daily limit are enforced by the current Cloudflare worker c
 </form>
 </div>
 </div>
+<script>
+"use strict";
+
+const API_BASE = "https://bzat-ai-api-2.bzat-ads.workers.dev";
+const TOKEN_KEY = "bzat_ai_session_v1";
+
+let authMode = "login";
+let currentUser = null;
+let currentUsage = null;
+let currentTrial = null;
+
+function getToken(){
+  try{return localStorage.getItem(TOKEN_KEY)||"";}
+  catch(e){return "";}
+}
+
+function saveToken(token){
+  try{localStorage.setItem(TOKEN_KEY,token);}
+  catch(e){throw new Error("This browser could not save your sign-in session. Enable site storage and try again.");}
+}
+
+function removeToken(){
+  try{localStorage.removeItem(TOKEN_KEY);}
+  catch(e){}
+}
+
+async function apiRequest(payload,authenticated=true){
+  const headers={"Content-Type":"application/json"};
+  if(authenticated && getToken())headers.Authorization="Bearer "+getToken();
+
+  let response;
+  try{
+    response=await fetch(API_BASE,{
+      method:"POST",
+      headers,
+      body:JSON.stringify(payload)
+    });
+  }catch(e){
+    throw new Error("Could not connect to BZAT.ai API. Check your internet connection or Cloudflare worker status.");
+  }
+
+  let data={};
+  try{data=await response.json();}
+  catch(e){throw new Error("The API returned an unreadable response.");}
+
+  if(!response.ok || data.success===false){
+    throw new Error(data.error||("Request failed ("+response.status+")."));
+  }
+  return data;
+}
+
+function setStatus(id,message,type=""){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.textContent=message;
+  el.className="status"+(type?" "+type:"");
+}
+
+function setBusy(buttonId,loadingId,busy,label){
+  const button=document.getElementById(buttonId);
+  const loading=document.getElementById(loadingId);
+  if(button)button.disabled=busy;
+  if(loading)loading.style.display=busy?"block":"none";
+  if(button && label)button.textContent=busy?"Please wait…":label;
+}
+
+function openAuth(mode="login"){
+  setAuthMode(mode);
+  document.getElementById("authModal").classList.add("active");
+  document.getElementById("authStatus").textContent="";
+  setTimeout(()=>document.getElementById("authEmail").focus(),50);
+}
+
+function closeAuth(){
+  document.getElementById("authModal").classList.remove("active");
+}
+
+function setAuthMode(mode){
+  authMode=mode;
+  const signup=mode==="signup";
+
+  document.getElementById("authTitle").textContent=signup?"Create your BZAT.ai account":"Welcome back";
+  document.getElementById("authSubtitle").textContent=signup?"Join BZAT.ai and start creating.":"Sign in to your creator account.";
+  document.getElementById("authSubmit").textContent=signup?"Create Account":"Sign In";
+  document.getElementById("authPassword").autocomplete=signup?"new-password":"current-password";
+  document.getElementById("authHint").textContent=signup?"Password must be 10–128 characters.":"Use your registered email and password.";
+  document.getElementById("loginTab").classList.toggle("active",!signup);
+  document.getElementById("signupTab").classList.toggle("active",signup);
+  setStatus("authStatus","");
+}
+
+async function submitAuth(event){
+  event.preventDefault();
+
+  const email=document.getElementById("authEmail").value.trim();
+  const password=document.getElementById("authPassword").value;
+
+  if(password.length<10||password.length>128){
+    setStatus("authStatus","Password must be 10 to 128 characters.","error");
+    return;
+  }
+
+  setBusy("authSubmit","authLoading",true,authMode==="signup"?"Create Account":"Sign In");
+
+  try{
+    const data=await apiRequest({action:authMode,email,password},false);
+
+    if(!data.token||!data.user)throw new Error("The API did not return a valid session.");
+
+    saveToken(data.token);
+    currentUser=data.user;
+    currentTrial=data.trial||null;
+
+    closeAuth();
+    document.getElementById("authForm").reset();
+    updateAuthUI();
+    await loadAccount();
+    document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+
+  }catch(error){
+    setStatus("authStatus",error.message,"error");
+  }finally{
+    setBusy("authSubmit","authLoading",false,authMode==="signup"?"Create Account":"Sign In");
+  }
+}
+
+function updateAuthUI(){
+  const signed=!!currentUser;
+
+  document.getElementById("navLogin").classList.toggle("hidden",signed);
+  document.getElementById("navSignup").classList.toggle("hidden",signed);
+  document.getElementById("navDashboard").classList.toggle("hidden",!signed);
+  document.getElementById("studioSignedOut").classList.toggle("hidden",signed);
+  document.getElementById("studioSignedIn").classList.toggle("hidden",!signed);
+  document.getElementById("accountEmpty").classList.toggle("hidden",signed);
+  document.getElementById("accountPanel").classList.toggle("hidden",!signed);
+
+  if(signed){
+    document.getElementById("studioWelcome").textContent="Welcome, "+currentUser.email;
+    document.getElementById("accountEmail").textContent=currentUser.email;
+  }
+}
+
+function renderUsage(usage,trial){
+  currentUsage=usage||null;
+  currentTrial=trial||currentTrial;
+
+  if(usage){
+    document.getElementById("usageText").textContent=`Today: ${usage.used}/${usage.limit} generations · ${usage.remaining} left`;
+    document.getElementById("statUsed").textContent=usage.used;
+    document.getElementById("statRemaining").textContent=usage.remaining;
+  }
+
+  const active=!!(trial&&trial.active);
+  document.getElementById("trialText").textContent=trial?.message||(active?"Free trial active":"Trial status unavailable");
+  document.getElementById("statTrial").textContent=active?"Active":"Inactive";
+} 
 <script>
 "use strict";
 
