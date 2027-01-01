@@ -1,11 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BZAT.ai — AI Content Creation Platform</title>
-<meta name="description" content="Turn one idea into articles, video scripts, social posts, captions and hashtags with BZAT.ai. Create Once. Publish Everywhere.">
+<meta name="description" content="Turn one idea into articles, video scripts, social posts, captions and hashtags with BZAT.ai. Create Once, Publish Everywhere.">
 <meta name="robots" content="index, follow">
 <meta name="theme-color" content="#050807">
 <link rel="canonical" href="https://bzatads-oss.github.io/Bzat.ai/">
@@ -108,6 +107,20 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 .hidden{display:none!important}
 .muted{color:var(--muted)}
 .tiny{font-size:12px;color:var(--muted)}
+
+/* CLICKABLE AI TEAM SPECIALISTS */
+.team-specialists{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.team-specialist{width:100%;min-width:0;text-align:left;color:var(--white);font:inherit;cursor:pointer;touch-action:manipulation;position:relative;z-index:1;transition:border-color .2s,background .2s,transform .2s}
+.team-specialist h4{color:var(--green);font-size:14px;margin-bottom:8px}
+.team-specialist p{font-size:13px;color:#cdd8d1}
+.team-specialist:hover,.team-specialist:focus{border-color:var(--green);background:#0c1710;outline:none}
+.team-specialist:active{transform:scale(.98)}
+.team-workspace{margin-top:22px;padding:18px;border:1px solid var(--border);border-radius:14px;background:#080e0b}
+.team-workspace h3{color:var(--green);margin-bottom:8px}
+.team-workspace .btnrow{justify-content:flex-start;margin-top:12px}
+.team-role-label{color:var(--cyan);font-size:13px;margin-bottom:12px}
+.team-report{white-space:pre-wrap;overflow-wrap:anywhere}
+
 @media(max-width:850px){
 .navlinks{display:none}
 .grid,.pricing,.idea{grid-template-columns:1fr}
@@ -121,6 +134,7 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 .reward-stats{grid-template-columns:1fr 1fr}
 .card{padding:18px}
 .nav{min-height:62px}
+.team-workspace{padding:14px}
 }
 </style>
 </head>
@@ -229,44 +243,75 @@ footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font
 <h2>BZAT.ai AI Team</h2>
 <p>Your virtual business team. Give one task and receive a coordinated report from five AI specialists.</p>
 </div>
+
 <div class="card studiobox">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
-<div class="output"><h4>🧭 AI Manager</h4><p>Plans priorities, workflow and business strategy.</p></div>
-<div class="output"><h4>✍️ Content Writer</h4><p>Creates articles, posts, scripts and customer content.</p></div>
-<div class="output"><h4>📣 Marketing Manager</h4><p>Develops campaigns, audiences and promotion ideas.</p></div>
-<div class="output"><h4>🔎 SEO Specialist</h4><p>Suggests keywords, titles and search improvements.</p></div>
-<div class="output"><h4>💬 Customer Support</h4><p>Prepares customer replies, FAQs and support guidance.</p></div>
+<div class="team-specialists">
+
+<button type="button" class="output team-specialist" onclick="selectTeamAssistant('manager')">
+<h4>🧭 AI Manager</h4>
+<p>Plans priorities, workflow and business strategy.</p>
+</button>
+
+<button type="button" class="output team-specialist" onclick="selectTeamAssistant('writer')">
+<h4>✍️ Content Writer</h4>
+<p>Creates articles, posts, scripts and customer content.</p>
+</button>
+
+<button type="button" class="output team-specialist" onclick="selectTeamAssistant('marketing')">
+<h4>📣 Marketing Manager</h4>
+<p>Develops campaigns, audiences and promotion ideas.</p>
+</button>
+
+<button type="button" class="output team-specialist" onclick="selectTeamAssistant('seo')">
+<h4>🔎 SEO Specialist</h4>
+<p>Suggests keywords, titles and search improvements.</p>
+</button>
+
+<button type="button" class="output team-specialist" onclick="selectTeamAssistant('support')">
+<h4>💬 Customer Support</h4>
+<p>Prepares customer replies, FAQs and support guidance.</p>
+</button>
+
 </div>
 
-<!-- UPDATED AI TEAM: INPUT AND BUTTON ALWAYS VISIBLE -->
-<div style="margin-top:22px">
+<div class="btnrow" style="margin-top:22px">
+<button type="button" class="btn primary" onclick="openTeamWorkspace('all')">🚀 Ask My AI Team</button>
+</div>
+
+<div id="teamWorkspace" class="team-workspace hidden">
+<h3 id="teamWorkspaceTitle">AI Team Workspace</h3>
+<p id="teamWorkspaceDescription" class="tiny">Enter your task below. Your AI assistants will prepare a useful response.</p>
+
+<div class="team-role-label" id="teamRoleLabel">Selected: All Five AI Specialists</div>
+
 <div class="formgroup">
-<label for="teamTask">What should your AI Team work on?</label>
-<p class="tiny" style="margin:0 0 8px">Apna business task neeche likhein. Misal: Mere online store ke liye marketing plan, Facebook posts, SEO keywords aur customer FAQs tayyar karo.</p>
-<textarea id="teamTask" maxlength="12000" rows="6" style="min-height:160px;width:100%;display:block" placeholder="Yahan apna business task likhein…"></textarea>
-</div>
-<div class="btnrow" style="justify-content:flex-start;margin-top:10px">
-<button type="button" class="btn primary" id="teamBtn" onclick="runVirtualTeam()" style="min-width:190px">🚀 Ask My AI Team</button>
-</div>
+<label for="teamTask">What should your AI assistant work on?</label>
+<textarea id="teamTask" maxlength="12000" rows="6" placeholder="Apna task yahan likhein. Misal: Mere online store ke liye marketing plan aur Facebook posts tayyar karo."></textarea>
 </div>
 
-<div id="teamLoading" class="loading">Your AI Team is working on the report…</div>
+<div class="btnrow">
+<button type="button" class="btn primary" id="teamBtn" onclick="runSelectedTeamAssistant()">Start AI Team</button>
+<button type="button" class="btn secondary" onclick="closeTeamWorkspace()">Close</button>
+</div>
+
+<div id="teamLoading" class="loading">Your AI assistant is working…</div>
 <div id="teamStatus" class="status" role="status"></div>
-<div id="teamReportWrap" class="output" style="display:none;margin-top:18px">
+
+<div id="teamReportWrap" class="output hidden" style="margin-top:18px">
 <div class="toolbar">
-<h3>AI Team Business Report</h3>
+<h3 id="teamReportTitle">AI Team Report</h3>
 <button class="copybtn" onclick="copyTeamReport()">Copy Report</button>
 </div>
-<p id="teamReport" class="result" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
+<p id="teamReport" class="result team-report"></p>
+</div>
 </div>
 
 <div class="notice">
-Important: This is a coordinated AI assistant, not autonomous employees. It provides advice and draft content. It does not independently publish posts, contact customers, spend money or perform external business actions.
+Important: These are AI assistants, not autonomous employees. They prepare advice and draft content. They do not independently publish posts, contact customers, spend money or perform external business actions.
 </div>
 </div>
 </div>
 </section>
-
 <section id="image">
 <div class="container">
 <div class="section-title">
@@ -299,21 +344,40 @@ Important: This is a coordinated AI assistant, not autonomous employees. It prov
 
 <section id="account">
 <div class="container">
-<div class="section-title"><h2>Your Creator Account</h2><p>Account details and usage come from the connected API.</p></div>
+<div class="section-title">
+<h2>Your Creator Account</h2>
+<p>Account details and usage come from the connected API.</p>
+</div>
 <div class="card studiobox">
 <div id="accountEmpty" class="accountbar">
-<div><h3>Not signed in</h3><p class="accountinfo">Sign in to view your account dashboard.</p></div>
+<div>
+<h3>Not signed in</h3>
+<p class="accountinfo">Sign in to view your account dashboard.</p>
+</div>
 <button class="btn primary" onclick="openAuth('login')">Sign In</button>
 </div>
+
 <div id="accountPanel" class="hidden">
 <div class="accountbar">
-<div><h3>Creator Dashboard</h3><div class="accountinfo" id="accountEmail"></div></div>
+<div>
+<h3>Creator Dashboard</h3>
+<div class="accountinfo" id="accountEmail"></div>
+</div>
 <button class="btn secondary smallbtn" onclick="logout()">Sign Out</button>
 </div>
 <div class="dashboard">
-<div class="stat"><strong id="statUsed">—</strong><span>Today's generations used</span></div>
-<div class="stat"><strong id="statRemaining">—</strong><span>Generations remaining today</span></div>
-<div class="stat"><strong id="statTrial">—</strong><span>Trial status</span></div>
+<div class="stat">
+<strong id="statUsed">—</strong>
+<span>Today's generations used</span>
+</div>
+<div class="stat">
+<strong id="statRemaining">—</strong>
+<span>Generations remaining today</span>
+</div>
+<div class="stat">
+<strong id="statTrial">—</strong>
+<span>Trial status</span>
+</div>
 </div>
 <div id="accountStatus" class="status" role="status"></div>
 </div>
@@ -323,56 +387,118 @@ Important: This is a coordinated AI assistant, not autonomous employees. It prov
 
 <section id="rewards">
 <div class="container">
-<div class="section-title"><h2>BZAT Rewards</h2><p>A future creator rewards and referral programme.</p></div>
+<div class="section-title">
+<h2>BZAT Rewards</h2>
+<p>A future creator rewards and referral programme.</p>
+</div>
 <div class="rewards-hero">
 <div class="badge">🎁 BZAT CREATOR COMMUNITY</div>
 <h3>Grow Together. Create Together.</h3>
-<p class="muted" style="max-width:650px;margin:12px auto">The rewards dashboard is planned. Referral tracking, points, withdrawals and reward balances are not active yet, so no rewards are being credited at this stage.</p>
+<p class="muted" style="max-width:650px;margin:12px auto">
+The rewards dashboard is planned. Referral tracking, points, withdrawals and reward balances are not active yet, so no rewards are being credited at this stage.
+</p>
 <div class="reward-stats">
-<div class="stat"><strong>Coming Soon</strong><span>Creator points</span></div>
-<div class="stat"><strong>Coming Soon</strong><span>Referral tracking</span></div>
-<div class="stat"><strong>Coming Soon</strong><span>Reward redemption</span></div>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Creator points</span>
 </div>
-<div class="notice">Important: Do not advertise referral commissions or cash payouts as active until the rewards backend, eligibility rules and payout process have been implemented.</div>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Referral tracking</span>
+</div>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Reward redemption</span>
+</div>
+</div>
+<div class="notice">
+Important: Do not advertise referral commissions or cash payouts as active until the rewards backend, eligibility rules and payout process have been implemented.
+</div>
 </div>
 </div>
 </section>
 
 <section id="pricing">
 <div class="container">
-<div class="section-title"><h2>Simple Pricing</h2><p>Choose a plan when paid subscriptions and payment processing are ready.</p></div>
+<div class="section-title">
+<h2>Simple Pricing</h2>
+<p>Choose a plan when paid subscriptions and payment processing are ready.</p>
+</div>
 <div class="pricing">
 <div class="card price">
-<h3>Free Trial</h3><div class="amount">20 Days</div>
-<ul><li>Account signup</li><li>Up to 5 generations per day</li><li>AI writing tools during active trial</li></ul>
+<h3>Free Trial</h3>
+<div class="amount">20 Days</div>
+<ul>
+<li>Account signup</li>
+<li>Up to 5 generations per day</li>
+<li>AI writing tools during active trial</li>
+</ul>
 <button class="btn primary" onclick="openAuth('signup')">Get Started</button>
 </div>
+
 <div class="card price">
-<h3>Creator</h3><div class="amount">Coming Soon</div>
-<ul><li>Planned creator features</li><li>Expanded usage limits</li><li>Content workspace</li></ul>
+<h3>Creator</h3>
+<div class="amount">Coming Soon</div>
+<ul>
+<li>Planned creator features</li>
+<li>Expanded usage limits</li>
+<li>Content workspace</li>
+</ul>
 <button class="btn secondary" disabled>Payments not active</button>
 </div>
+
 <div class="card price">
-<h3>Pro</h3><div class="amount">Coming Soon</div>
-<ul><li>Planned advanced tools</li><li>Higher usage limits</li><li>Future priority features</li></ul>
+<h3>Pro</h3>
+<div class="amount">Coming Soon</div>
+<ul>
+<li>Planned advanced tools</li>
+<li>Higher usage limits</li>
+<li>Future priority features</li>
+</ul>
 <button class="btn secondary" disabled>Payments not active</button>
 </div>
 </div>
-<div class="notice">The 20-day trial and daily limit are enforced by the current Cloudflare worker configuration. The trial start date must be configured in Cloudflare as TRIAL_START_AT. Paid plans and credits are not yet connected to a payment system.</div>
+<div class="notice">
+The 20-day trial and daily limit are enforced by the current Cloudflare worker configuration. The trial start date must be configured in Cloudflare as TRIAL_START_AT. Paid plans and credits are not yet connected to a payment system.
+</div>
 </div>
 </section>
 
 <section id="faq">
 <div class="container">
-<div class="section-title"><h2>Frequently Asked Questions</h2><p>What you should know before using BZAT.ai.</p></div>
+<div class="section-title">
+<h2>Frequently Asked Questions</h2>
+<p>What you should know before using BZAT.ai.</p>
+</div>
 <div class="faq">
-<details><summary>How do I start?</summary><p>Create an account, sign in, enter your idea in Creator Studio and select the content type.</p></details>
-<details><summary>Is an account required?</summary><p>Yes. The current API requires an authenticated account before generating content.</p></details>
-<details><summary>How many free generations are available?</summary><p>The current worker is configured for up to five generations per user per day while the 20-day trial is active.</p></details>
-<details><summary>Are paid plans available?</summary><p>Not yet. Pricing cards are informational only. No payment is collected on this website.</p></details>
-<details><summary>Can I generate downloadable AI images?</summary><p>Image generation uses the image action available in the BZAT.ai content API. Availability depends on the configured model and provider response.</p></details>
-<details><summary>Are BZAT Rewards active?</summary><p>No. The rewards programme is planned, but referral tracking, points and payouts have not been implemented.</p></details>
-<details><summary>What does the AI Team do?</summary><p>The AI Team generates one coordinated business report from five specialist perspectives. It does not independently execute business actions.</p></details>
+<details>
+<summary>How do I start?</summary>
+<p>Create an account, sign in, enter your idea in Creator Studio and select the content type.</p>
+</details>
+<details>
+<summary>Is an account required?</summary>
+<p>Yes. The current API requires an authenticated account before generating content.</p>
+</details>
+<details>
+<summary>How many free generations are available?</summary>
+<p>The current worker is configured for up to five generations per user per day while the 20-day trial is active.</p>
+</details>
+<details>
+<summary>Are paid plans available?</summary>
+<p>Not yet. Pricing cards are informational only. No payment is collected on this website.</p>
+</details>
+<details>
+<summary>Can I generate downloadable AI images?</summary>
+<p>Image generation uses the image action available in the BZAT.ai content API. Availability depends on the configured model and provider response.</p>
+</details>
+<details>
+<summary>Are BZAT Rewards active?</summary>
+<p>No. The rewards programme is planned, but referral tracking, points and payouts have not been implemented.</p>
+</details>
+<details>
+<summary>What does the AI Team do?</summary>
+<p>The AI Team generates one coordinated business report from five specialist perspectives. It does not independently execute business actions.</p>
+</details>
 </div>
 </div>
 </section>
@@ -380,7 +506,10 @@ Important: This is a coordinated AI assistant, not autonomous employees. It prov
 
 <footer>
 <div class="container footergrid">
-<div><strong style="color:var(--green)">BZAT.ai</strong><p>© <span id="year"></span> BZAT.ai. Create Once. Publish Everywhere.</p></div>
+<div>
+<strong style="color:var(--green)">BZAT.ai</strong>
+<p>© <span id="year"></span> BZAT.ai. Create Once. Publish Everywhere.</p>
+</div>
 <div>Built for creators · <a href="#home">Back to top ↑</a></div>
 </div>
 </footer>
@@ -390,27 +519,31 @@ Important: This is a coordinated AI assistant, not autonomous employees. It prov
 <button class="close" onclick="closeAuth()" aria-label="Close">&times;</button>
 <h2 id="authTitle">Welcome to BZAT.ai</h2>
 <p class="muted" id="authSubtitle">Sign in to your creator account.</p>
+
 <div class="tabs">
 <button class="tab active" id="loginTab" onclick="setAuthMode('login')">Sign In</button>
 <button class="tab" id="signupTab" onclick="setAuthMode('signup')">Create Account</button>
 </div>
+
 <form id="authForm" onsubmit="submitAuth(event)">
 <div class="formgroup">
 <label for="authEmail">Email Address</label>
 <input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
 </div>
+
 <div class="formgroup">
 <label for="authPassword">Password</label>
 <input id="authPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="10–128 characters">
 </div>
+
 <p id="authHint" class="tiny">Use your registered email and password.</p>
+
 <button class="btn primary" id="authSubmit" type="submit" style="width:100%;margin-top:16px">Sign In</button>
 <div id="authLoading" class="loading">Please wait…</div>
 <div id="authStatus" class="status" role="status"></div>
 </form>
 </div>
 </div>
-
 <script>
 "use strict";
 
@@ -443,7 +576,11 @@ async function apiRequest(payload,authenticated=true){
 
   let response;
   try{
-    response=await fetch(API_BASE,{method:"POST",headers,body:JSON.stringify(payload)});
+    response=await fetch(API_BASE,{
+      method:"POST",
+      headers,
+      body:JSON.stringify(payload)
+    });
   }catch(e){
     throw new Error("Could not connect to BZAT.ai API. Check your internet connection or Cloudflare worker status.");
   }
@@ -487,6 +624,7 @@ function closeAuth(){
 function setAuthMode(mode){
   authMode=mode;
   const signup=mode==="signup";
+
   document.getElementById("authTitle").textContent=signup?"Create your BZAT.ai account":"Welcome back";
   document.getElementById("authSubtitle").textContent=signup?"Join BZAT.ai and start creating.":"Sign in to your creator account.";
   document.getElementById("authSubmit").textContent=signup?"Create Account":"Sign In";
@@ -499,6 +637,7 @@ function setAuthMode(mode){
 
 async function submitAuth(event){
   event.preventDefault();
+
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
 
@@ -508,18 +647,22 @@ async function submitAuth(event){
   }
 
   setBusy("authSubmit","authLoading",true,authMode==="signup"?"Create Account":"Sign In");
+
   try{
     const data=await apiRequest({action:authMode,email,password},false);
+
     if(!data.token||!data.user)throw new Error("The API did not return a valid session.");
 
     saveToken(data.token);
     currentUser=data.user;
     currentTrial=data.trial||null;
+
     closeAuth();
     document.getElementById("authForm").reset();
     updateAuthUI();
     await loadAccount();
     document.getElementById("studio").scrollIntoView({behavior:"smooth"});
+
   }catch(error){
     setStatus("authStatus",error.message,"error");
   }finally{
@@ -529,6 +672,7 @@ async function submitAuth(event){
 
 function updateAuthUI(){
   const signed=!!currentUser;
+
   document.getElementById("navLogin").classList.toggle("hidden",signed);
   document.getElementById("navSignup").classList.toggle("hidden",signed);
   document.getElementById("navDashboard").classList.toggle("hidden",!signed);
@@ -560,6 +704,7 @@ function renderUsage(usage,trial){
 
 async function loadAccount(){
   if(!getToken())return;
+
   try{
     const data=await apiRequest({action:"account"});
     currentUser=data.user;
@@ -567,6 +712,7 @@ async function loadAccount(){
     renderUsage(data.usage,data.trial);
     updateAuthUI();
     setStatus("accountStatus","Account details loaded from BZAT.ai API.","ok");
+
   }catch(error){
     if(/login|unauthorized|session/i.test(error.message)){
       removeToken();
@@ -578,13 +724,16 @@ async function loadAccount(){
 }
 
 async function logout(){
-  try{if(getToken())await apiRequest({action:"logout"});}
-  catch(e){}
+  try{
+    if(getToken())await apiRequest({action:"logout"});
+  }catch(e){}
+
   removeToken();
   currentUser=null;
   currentUsage=null;
   currentTrial=null;
   updateAuthUI();
+
   document.getElementById("usageText").textContent="Daily usage: —";
   setStatus("accountStatus","You have signed out.","ok");
 }
@@ -598,6 +747,7 @@ function buildInstruction(kind,idea){
     marketing:"Create persuasive but truthful marketing copy with a headline, benefits, audience fit and call to action. Do not invent product claims.",
     prompt:"Create a detailed production-ready AI image or video prompt. Include subject, setting, composition, lighting, camera perspective, style and aspect-ratio guidance."
   };
+
   return `${styles[kind]||styles.article}
 
 User's idea/topic:
@@ -622,6 +772,7 @@ async function generateContent(){
 
   setBusy("generateBtn","generateLoading",true,"Generate with AI");
   setStatus("generateStatus","Sending your request securely…");
+
   document.getElementById("contentResult").textContent="Generating…";
   document.getElementById("contentResult").classList.remove("result-empty");
 
@@ -635,11 +786,14 @@ async function generateContent(){
     document.getElementById("contentResult").textContent=output||"The AI returned an empty result.";
 
     if(data.usage)renderUsage(data.usage,data.trial);
+
     setStatus("generateStatus","Content generated successfully.","ok");
     await loadAccount();
+
   }catch(error){
     document.getElementById("contentResult").textContent="Generation could not be completed.";
     setStatus("generateStatus",error.message,"error");
+
     if(/login|unauthorized/i.test(error.message)){
       removeToken();
       currentUser=null;
@@ -659,7 +813,9 @@ function clearContent(){
 
 async function copyResult(){
   const text=document.getElementById("contentResult").textContent;
+
   if(!text||text==="Your generated result will appear here.")return;
+
   try{
     await navigator.clipboard.writeText(text);
     setStatus("generateStatus","Result copied to clipboard.","ok");
@@ -668,94 +824,297 @@ async function copyResult(){
   }
 }
 
-/* BZAT.AI COORDINATED VIRTUAL AI TEAM */
-async function runVirtualTeam(){
-  if(!currentUser||!getToken()){
-    openAuth("login");
-    setStatus("teamStatus","Please sign in to generate your AI Team report.","error");
-    return;
+/* BZAT.AI AI TEAM */
+
+let selectedTeamRole="all";
+
+const TEAM_ROLES={
+  all:{
+    title:"AI Team Workspace",
+    button:"🚀 Ask My AI Team",
+    label:"Selected: All Five AI Specialists",
+    description:"Your five AI specialists will work together on one task."
+  },
+  manager:{
+    title:"🧭 AI Manager",
+    button:"Start AI Manager",
+    label:"Selected: AI Manager",
+    description:"Get business strategy, priorities and a practical action plan."
+  },
+  writer:{
+    title:"✍️ Content Writer",
+    button:"Start Content Writer",
+    label:"Selected: Content Writer",
+    description:"Create useful articles, posts, scripts and customer content."
+  },
+  marketing:{
+    title:"📣 Marketing Manager",
+    button:"Start Marketing Manager",
+    label:"Selected: Marketing Manager",
+    description:"Develop marketing campaigns, audience strategies and promotion ideas."
+  },
+  seo:{
+    title:"🔎 SEO Specialist",
+    button:"Start SEO Specialist",
+    label:"Selected: SEO Specialist",
+    description:"Get SEO keywords, titles, meta descriptions and optimization advice."
+  },
+  support:{
+    title:"💬 Customer Support",
+    button:"Start Customer Support",
+    label:"Selected: Customer Support",
+    description:"Prepare customer replies, FAQs and helpful support solutions."
   }
+};
 
-  const task=document.getElementById("teamTask").value.trim();
-  if(!task){
-    setStatus("teamStatus","Please describe the task for your AI Team.","error");
-    document.getElementById("teamTask").focus();
-    return;
-  }
+function openTeamWorkspace(role="all"){
+  selectedTeamRole=TEAM_ROLES[role]?role:"all";
 
-  const reportWrap=document.getElementById("teamReportWrap");
-  const report=document.getElementById("teamReport");
-  reportWrap.style.display="none";
-  report.textContent="";
+  const config=TEAM_ROLES[selectedTeamRole];
+  const workspace=document.getElementById("teamWorkspace");
 
-  setBusy("teamBtn","teamLoading",true,"Ask My AI Team");
-  setStatus("teamStatus","Your five AI specialists are preparing one coordinated report…");
+  workspace.classList.remove("hidden");
+  workspace.style.display="block";
 
-  const teamPrompt=`Act as a coordinated virtual business team supporting the founder of BZAT.ai.
+  document.getElementById("teamWorkspaceTitle").textContent=config.title;
+  document.getElementById("teamWorkspaceDescription").textContent=config.description;
+  document.getElementById("teamRoleLabel").textContent=config.label;
+  document.getElementById("teamBtn").textContent=config.button;
 
-Analyze the user's task and prepare one practical, detailed and coordinated business report.
+  setStatus("teamStatus","");
+  workspace.scrollIntoView({behavior:"smooth",block:"start"});
+}
 
-Work as these five specialists:
+function selectTeamAssistant(role){
+  openTeamWorkspace(role);
+}
 
-1. AI MANAGER
-Analyze the task, identify the main objective, organize priorities and recommend a practical workflow.
+function closeTeamWorkspace(){
+  const workspace=document.getElementById("teamWorkspace");
+  workspace.classList.add("hidden");
+  workspace.style.display="none";
+  setStatus("teamStatus","");
+}
 
-2. CONTENT WRITER
-Prepare relevant content, articles, social media posts, video scripts, captions or customer-facing messages where useful.
-
-3. MARKETING MANAGER
-Suggest the target audience, marketing strategy, promotion channels, campaign ideas and realistic ways to reach customers.
-
-4. SEO SPECIALIST
-Suggest relevant search keywords, SEO titles, meta descriptions, content topics and practical search optimization improvements where applicable.
-
-5. CUSTOMER SUPPORT
-Identify likely customer questions, prepare helpful response drafts and recommend ways to improve customer experience.
-
-6. CEO BRIEFING
-Summarize the most important business decision, explain the reasoning and identify risks or missing information.
-
-7. NEXT STEPS
-List practical actions in priority order. Clearly distinguish recommendations from actions the founder must perform.
+function buildTeamPrompt(task,role){
+  const common=`
+You are part of BZAT.ai's professional virtual AI business team.
 
 IMPORTANT CONTEXT:
 - BZAT.ai is an AI content creation platform.
 - If the user mentions BZAT Stocks Market, understand it as a Pakistan-based e-commerce online store selling products. It is NOT a stock exchange, stock trading service, investment company or brokerage.
-- Do not assume every task is about BZAT Stocks Market. Follow the actual task supplied by the user.
+- Do not assume every task is about BZAT Stocks Market. Follow the actual task.
 - Use the user's language where appropriate, including English, Urdu or Roman Urdu.
 - Do not claim to have performed external actions, published content, contacted customers or accessed live data.
 - Do not invent statistics, sales figures, market research, customer feedback or guarantees.
 - Clearly label assumptions and explain when information is missing.
 - Give specific, useful recommendations instead of generic motivational advice.
 - Use clear headings, useful detail and practical examples.
+`;
 
-USER TASK:
-${task}`;
+  const instructions={
+    manager:`
+YOUR ROLE: AI MANAGER
+
+Act as a practical business manager.
+
+Your responsibilities:
+1. Understand the user's objective.
+2. Identify the main problem or opportunity.
+3. Set clear priorities.
+4. Create a step-by-step workflow.
+5. Identify resources and information needed.
+6. Highlight risks and possible solutions.
+7. Give a realistic action plan.
+
+Return:
+- Objective
+- Situation analysis
+- Top priorities
+- Step-by-step action plan
+- Risks and solutions
+- Immediate next action
+`,
+    writer:`
+YOUR ROLE: CONTENT WRITER
+
+Act as a professional content writer.
+
+Your responsibilities:
+1. Understand the intended audience and purpose.
+2. Create the actual requested content, not merely advice.
+3. Write engaging, original and readable material.
+4. Use suitable headings and formatting.
+5. Include a natural call to action when appropriate.
+6. Match the requested language and tone.
+
+Return the complete requested article, post, script, caption, email or other content. If useful, provide alternative versions.
+`,
+    marketing:`
+YOUR ROLE: MARKETING MANAGER
+
+Act as a practical marketing strategist.
+
+Your responsibilities:
+1. Identify the likely target audience.
+2. Develop a suitable marketing strategy.
+3. Recommend relevant promotion channels.
+4. Suggest campaign concepts and offers.
+5. Prepare sample advertising copy where useful.
+6. Suggest a practical campaign schedule.
+7. Explain how the user can evaluate results without inventing performance data.
+
+Return:
+- Target audience
+- Marketing objective
+- Campaign strategy
+- Promotion channels
+- Campaign ideas
+- Sample marketing copy
+- Action plan
+- Measurement suggestions
+`,
+    seo:`
+YOUR ROLE: SEO SPECIALIST
+
+Act as an experienced SEO content strategist.
+
+Your responsibilities:
+1. Identify the search intent.
+2. Suggest relevant primary and secondary keywords.
+3. Create an SEO-friendly title.
+4. Write a suitable meta description.
+5. Suggest headings and content structure.
+6. Recommend internal linking opportunities.
+7. Identify on-page SEO improvements.
+8. Avoid promising rankings or inventing search-volume data.
+
+Return:
+- Search intent
+- Primary keyword
+- Supporting keywords
+- SEO title
+- Meta description
+- Suggested headings
+- Content improvements
+- Internal linking ideas
+`,
+    support:`
+YOUR ROLE: CUSTOMER SUPPORT SPECIALIST
+
+Act as a helpful and professional customer support representative.
+
+Your responsibilities:
+1. Understand the customer's issue.
+2. Respond politely and clearly.
+3. Prepare ready-to-use customer replies.
+4. Suggest FAQs where useful.
+5. Explain how to handle complaints.
+6. Avoid making promises about refunds, delivery or policies unless the user provides those details.
+
+Return:
+- Understanding of the issue
+- Recommended solution
+- Ready-to-send customer reply
+- Relevant FAQs
+- Escalation advice if necessary
+`,
+    all:`
+YOUR ROLE: COORDINATED FIVE-PERSON AI TEAM
+
+All five specialists must contribute to the same task.
+
+1. AI MANAGER: Analyze the objective, priorities, workflow and action plan.
+2. CONTENT WRITER: Create the actual requested content where applicable.
+3. MARKETING MANAGER: Develop audience, campaign and promotion recommendations.
+4. SEO SPECIALIST: Provide keywords, SEO titles and optimization suggestions where relevant.
+5. CUSTOMER SUPPORT: Prepare customer replies, FAQs and customer experience recommendations where relevant.
+
+Then provide:
+6. TEAM MANAGER SUMMARY: Combine the most important recommendations.
+7. PRIORITY ACTION PLAN: List the next actions in the correct order.
+
+Avoid irrelevant sections if they do not apply to the user's task. Make the report coordinated, practical and detailed.
+`
+  };
+
+  return `${common}
+
+${instructions[role]||instructions.all}
+
+USER'S TASK:
+${task}
+
+Prepare a professional, useful response. Do the actual work requested wherever possible.`;
+}
+
+async function runSelectedTeamAssistant(){
+  if(!currentUser||!getToken()){
+    openAuth("login");
+    setStatus("teamStatus","Please sign in to use your AI assistants.","error");
+    return;
+  }
+
+  const task=document.getElementById("teamTask").value.trim();
+
+  if(!task){
+    setStatus("teamStatus","Please describe the task for your AI assistant.","error");
+    document.getElementById("teamTask").focus();
+    return;
+  }
+
+  const config=TEAM_ROLES[selectedTeamRole];
+  const reportWrap=document.getElementById("teamReportWrap");
+  const report=document.getElementById("teamReport");
+
+  reportWrap.classList.add("hidden");
+  reportWrap.style.display="none";
+  report.textContent="";
+
+  setBusy("teamBtn","teamLoading",true,config.button);
+  setStatus("teamStatus","Your AI assistant is working. Please wait…");
 
   try{
-    const data=await apiRequest({action:"writing",prompt:teamPrompt});
-    const output=typeof data.output==="string"?data.output:JSON.stringify(data.output,null,2);
-    report.textContent=output||"The AI Team returned an empty report.";
+    const prompt=buildTeamPrompt(task,selectedTeamRole);
+
+    const data=await apiRequest({
+      action:"writing",
+      prompt
+    });
+
+    const output=typeof data.output==="string"
+      ?data.output
+      :JSON.stringify(data.output,null,2);
+
+    report.textContent=output||"The AI assistant returned an empty response.";
+
+    reportWrap.classList.remove("hidden");
     reportWrap.style.display="block";
 
     if(data.usage)renderUsage(data.usage,data.trial);
-    setStatus("teamStatus","Your AI Team report is ready. Review it before taking action.","ok");
+
+    setStatus("teamStatus","Your AI assistant has completed the task. Review the result before taking action.","ok");
+
     await loadAccount();
+
   }catch(error){
     setStatus("teamStatus",error.message,"error");
+
     if(/login|unauthorized/i.test(error.message)){
       removeToken();
       currentUser=null;
       updateAuthUI();
     }
   }finally{
-    setBusy("teamBtn","teamLoading",false,"🚀 Ask My AI Team");
+    setBusy("teamBtn","teamLoading",false,config.button);
   }
 }
 
 async function copyTeamReport(){
   const value=document.getElementById("teamReport").textContent;
+
   if(!value)return;
+
   try{
     await navigator.clipboard.writeText(value);
     setStatus("teamStatus","AI Team report copied to clipboard.","ok");
@@ -765,6 +1124,7 @@ async function copyTeamReport(){
 }
 
 /* AI IMAGE GENERATOR */
+
 async function generateImage(){
   if(!currentUser||!getToken()){
     openAuth("login");
@@ -785,6 +1145,7 @@ async function generateImage(){
 
   downloadRow.style.display="none";
   preview.textContent="Generating your image…";
+
   setBusy("imageBtn","imageLoading",true,"Generate AI Image");
   setStatus("imageStatus","Sending image request to BZAT.ai…");
 
@@ -805,16 +1166,21 @@ Aspect ratio: ${ratio}. Create a polished, high-quality image. Avoid unwanted te
       const match=output.match(/https?:\/\/[^\s"'<>]+|data:image\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/=]+/);
       if(match)imageUrl=match[0].replace(/[),.]+$/g,"");
       else textOutput=output;
+
     }else if(Array.isArray(output)){
       for(const part of output){
         const candidate=part?.image_url?.url||part?.image_url||part?.url||(part?.type==="image"&&part?.data?`data:${part.mime_type||"image/png"};base64,${part.data}`:"");
+
         if(typeof candidate==="string"&&(candidate.startsWith("https://")||candidate.startsWith("http://")||candidate.startsWith("data:image/"))){
           imageUrl=candidate;
           break;
         }
+
         if(part?.text)textOutput+=part.text+"\n";
       }
+
       if(!imageUrl&&!textOutput)textOutput=JSON.stringify(output,null,2);
+
     }else if(output&&typeof output==="object"){
       imageUrl=output.image_url||output.url||output.image||"";
       textOutput=output.text||output.message||JSON.stringify(output,null,2);
@@ -822,32 +1188,42 @@ Aspect ratio: ${ratio}. Create a polished, high-quality image. Avoid unwanted te
 
     if(imageUrl){
       preview.innerHTML="";
+
       const img=document.createElement("img");
       img.alt="Generated by BZAT.ai";
       img.src=imageUrl;
+
       preview.appendChild(img);
       downloadLink.href=imageUrl;
       downloadRow.style.display="flex";
+
       setStatus("imageStatus","Image returned by the AI provider.","ok");
+
     }else{
       preview.textContent=textOutput||"The provider did not return a displayable image. Check the API response or model configuration.";
       setStatus("imageStatus","The API request completed, but no image URL or image data was returned.","error");
     }
+
     await loadAccount();
+
   }catch(error){
     preview.textContent="Image generation could not be completed.";
     setStatus("imageStatus",error.message,"error");
+
   }finally{
     setBusy("imageBtn","imageLoading",false,"Generate AI Image");
   }
 }
 
 /* API HEALTH CHECK */
+
 async function checkApi(){
   try{
     const response=await fetch(API_BASE,{method:"GET"});
     const data=await response.json();
+
     if(!response.ok||!data.success)throw new Error("API health check failed.");
+
     return data;
   }catch(e){
     return null;
@@ -855,6 +1231,7 @@ async function checkApi(){
 }
 
 /* PAGE INITIALIZATION */
+
 document.getElementById("year").textContent=new Date().getFullYear();
 
 document.getElementById("authModal").addEventListener("click",e=>{
@@ -878,6 +1255,7 @@ document.addEventListener("keydown",e=>{
     updateAuthUI();
   }
 })();
+
 </script>
 </body>
 </html>
