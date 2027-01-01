@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,471 +12,1312 @@
 <meta property="og:description" content="Create Once. Publish Everywhere.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bzatads-oss.github.io/Bzat.ai/">
+
 <style>
 :root{--bg:#050807;--card:#0b110e;--card2:#0f1713;--green:#39ff88;--cyan:#38e8ff;--white:#f4fff8;--muted:#9aa9a0;--border:rgba(57,255,136,.16);--danger:#ff6262;--gold:#ffd75a}
-*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:82px}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
 body{background:radial-gradient(circle at 20% 0%,rgba(57,255,136,.09),transparent 28%),radial-gradient(circle at 90% 20%,rgba(56,232,255,.06),transparent 25%),var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
-a{color:inherit;text-decoration:none}.container{width:min(1160px,92%);margin:auto}
+a{color:inherit;text-decoration:none}
+.container{width:min(1160px,92%);margin:auto}
 header{position:sticky;top:0;z-index:1000;background:rgba(5,8,7,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
 .nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:25px;font-weight:900}.logo span{color:var(--green)}
-.navlinks{display:flex;gap:18px;align-items:center;font-size:14px}.navlinks a{color:#cbd6cf}.navlinks a:hover{color:var(--green)}
-.nav-actions{display:flex;gap:8px;align-items:center}.navbtn{padding:8px 13px;border:1px solid var(--green);border-radius:30px;color:var(--green)!important}
+.logo{font-size:25px;font-weight:900}
+.logo span{color:var(--green)}
+.navlinks{display:flex;gap:18px;align-items:center;font-size:14px}
+.navlinks a{color:#cbd6cf}
+.navlinks a:hover{color:var(--green)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.navbtn{padding:8px 13px;border:1px solid var(--green);border-radius:30px;color:var(--green)!important}
 .btn{border:0;cursor:pointer;padding:12px 19px;border-radius:10px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:14px}
-.btn:disabled{opacity:.5;cursor:not-allowed}.primary{background:var(--green);color:#031007}.secondary{background:transparent;color:var(--white);border:1px solid var(--border)}.smallbtn{padding:8px 12px;font-size:12px}
-.hero{padding:95px 0 72px;text-align:center}.badge{display:inline-block;border:1px solid var(--border);background:rgba(57,255,136,.06);color:var(--green);padding:7px 15px;border-radius:30px;font-size:13px;margin-bottom:22px}
-.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.04;letter-spacing:-3px;max-width:950px;margin:auto}.hero h1 span{color:var(--green)}
-.hero p{max-width:720px;margin:23px auto;color:var(--muted);font-size:18px}.btnrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
-section{padding:72px 0}.section-title{text-align:center;margin-bottom:38px}.section-title h2{font-size:clamp(29px,5vw,46px);letter-spacing:-1.5px}.section-title p{color:var(--muted);max-width:680px;margin:10px auto}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:23px}.icon{font-size:29px;margin-bottom:12px}.card p{color:var(--muted);font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.primary{background:var(--green);color:#031007}
+.secondary{background:transparent;color:var(--white);border:1px solid var(--border)}
+.smallbtn{padding:8px 12px;font-size:12px}
+.hero{padding:95px 0 72px;text-align:center}
+.badge{display:inline-block;border:1px solid var(--border);background:rgba(57,255,136,.06);color:var(--green);padding:7px 15px;border-radius:30px;font-size:13px;margin-bottom:22px}
+.hero h1{font-size:clamp(42px,7vw,78px);line-height:1.04;letter-spacing:-3px;max-width:950px;margin:auto}
+.hero h1 span{color:var(--green)}
+.hero p{max-width:720px;margin:23px auto;color:var(--muted);font-size:18px}
+.btnrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:25px}
+section{padding:72px 0}
+.section-title{text-align:center;margin-bottom:38px}
+.section-title h2{font-size:clamp(29px,5vw,46px);letter-spacing:-1.5px}
+.section-title p{color:var(--muted);max-width:680px;margin:10px auto}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:linear-gradient(145deg,var(--card),var(--card2));border:1px solid var(--border);border-radius:18px;padding:23px}
+.icon{font-size:29px;margin-bottom:12px}
+.card p{color:var(--muted);font-size:14px}
 .idea{display:grid;grid-template-columns:1fr 1fr;gap:20px}
 textarea,input,select{width:100%;background:#070c09;color:white;border:1px solid var(--border);border-radius:10px;padding:13px;outline:none;font:inherit}
-textarea{min-height:145px;resize:vertical}input{min-height:45px}select{min-height:45px}
-textarea:focus,input:focus,select:focus{border-color:var(--green)}label{display:block;margin-bottom:7px;color:#c9d4cd;font-size:13px}
-.formgroup{margin-bottom:15px}.result{white-space:pre-wrap;color:#cdd8d1;min-height:150px;overflow-wrap:anywhere}
-.result-empty{color:var(--muted)}.status{font-size:13px;margin-top:12px;color:var(--muted);min-height:20px}.status.error{color:var(--danger)}.status.ok{color:var(--green)}
+textarea{min-height:145px;resize:vertical}
+input{min-height:45px}
+select{min-height:45px}
+textarea:focus,input:focus,select:focus{border-color:var(--green)}
+label{display:block;margin-bottom:7px;color:#c9d4cd;font-size:13px}
+.formgroup{margin-bottom:15px}
+.result{white-space:pre-wrap;color:#cdd8d1;min-height:150px;overflow-wrap:anywhere}
+.result-empty{color:var(--muted)}
+.status{font-size:13px;margin-top:12px;color:var(--muted);min-height:20px}
+.status.error{color:var(--danger)}
+.status.ok{color:var(--green)}
 .loading{color:var(--green);display:none;margin-top:10px;font-size:13px}
-.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}.toolbar h3{font-size:17px}
-.output-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}.output{border:1px solid var(--border);border-radius:12px;padding:15px;background:#070c09;min-width:0}
-.output h4{color:var(--green);margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}.output p{color:#cdd8d1;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h3{font-size:17px}
+.output-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:18px}
+.output{border:1px solid var(--border);border-radius:12px;padding:15px;background:#070c09;min-width:0}
+.output h4{color:var(--green);margin-bottom:8px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.output p{color:#cdd8d1;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere}
 .copybtn{background:transparent;border:1px solid var(--border);color:var(--green);padding:5px 10px;border-radius:20px;cursor:pointer;font-size:11px}
 .preview{margin-top:18px;border-radius:14px;overflow:hidden;border:1px solid var(--border);min-height:130px;display:flex;align-items:center;justify-content:center;padding:12px;color:var(--muted);text-align:center}
-.preview img{max-width:100%;max-height:650px;display:block;border-radius:8px}.imagebox,.studiobox{max-width:900px;margin:auto}
-.platforms{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}.platform{text-align:center;border:1px solid var(--border);padding:15px 7px;border-radius:14px;color:#cdd8d1;font-size:13px}
-.accountbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}.accountinfo{color:var(--muted);font-size:13px}.usage{color:var(--green);font-weight:700}
-.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}.stat{background:#080e0b;border:1px solid var(--border);border-radius:14px;padding:16px}.stat strong{display:block;font-size:24px;color:var(--green)}.stat span{color:var(--muted);font-size:12px}
+.preview img{max-width:100%;max-height:650px;display:block;border-radius:8px}
+.imagebox,.studiobox{max-width:900px;margin:auto}
+.platforms{display:grid;grid-template-columns:repeat(6,1fr);gap:11px}
+.platform{text-align:center;border:1px solid var(--border);padding:15px 7px;border-radius:14px;color:#cdd8d1;font-size:13px}
+.accountbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.accountinfo{color:var(--muted);font-size:13px}
+.usage{color:var(--green);font-weight:700}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.stat{background:#080e0b;border:1px solid var(--border);border-radius:14px;padding:16px}
+.stat strong{display:block;font-size:24px;color:var(--green)}
+.stat span{color:var(--muted);font-size:12px}
 .rewards-hero{border:1px solid rgba(57,255,136,.25);background:linear-gradient(145deg,#09120d,#07100c);border-radius:24px;padding:35px;text-align:center}
-.reward-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}.refbox{margin-top:20px;padding:18px;background:#070c09;border:1px solid var(--border);border-radius:15px;text-align:left}
+.reward-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0}
+.refbox{margin-top:20px;padding:18px;background:#070c09;border:1px solid var(--border);border-radius:15px;text-align:left}
 .notice{margin-top:18px;padding:15px;border-left:3px solid var(--gold);background:rgba(255,215,90,.05);color:#c9c7b7;border-radius:8px;font-size:13px}
-.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.price{text-align:center}.price .amount{font-size:35px;font-weight:900;color:var(--green);margin:12px 0}
-.price ul{list-style:none;color:var(--muted);text-align:left;margin:18px 0}.price li{margin:8px 0}.price li:before{content:"✓ ";color:var(--green)}
-.faq{max-width:850px;margin:auto}details{background:#080e0b;border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:10px}summary{cursor:pointer;font-weight:700}details p{color:var(--muted);padding-top:10px}
-footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font-size:13px}.footergrid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
-.modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.82);padding:18px;align-items:center;justify-content:center}.modal.active{display:flex}
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.price{text-align:center}
+.price .amount{font-size:35px;font-weight:900;color:var(--green);margin:12px 0}
+.price ul{list-style:none;color:var(--muted);text-align:left;margin:18px 0}
+.price li{margin:8px 0}
+.price li:before{content:"✓ ";color:var(--green)}
+.faq{max-width:850px;margin:auto}
+details{background:#080e0b;border:1px solid var(--border);border-radius:12px;padding:17px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--muted);padding-top:10px}
+footer{border-top:1px solid var(--border);padding:35px 0;color:var(--muted);font-size:13px}
+.footergrid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(0,0,0,.82);padding:18px;align-items:center;justify-content:center}
+.modal.active{display:flex}
 .modalbox{width:min(520px,100%);max-height:92vh;overflow:auto;background:#0a110d;border:1px solid var(--border);border-radius:20px;padding:25px;position:relative}
-.close{position:absolute;right:17px;top:10px;font-size:26px;cursor:pointer;color:#aaa;background:none;border:0}.tabs{display:flex;gap:8px;margin:20px 0}.tab{flex:1;padding:10px;border-radius:9px;border:1px solid var(--border);background:transparent;color:white;cursor:pointer}.tab.active{background:rgba(57,255,136,.12);color:var(--green);border-color:var(--green)}
-.hidden{display:none!important}.muted{color:var(--muted)}.tiny{font-size:12px;color:var(--muted)}
-@media(max-width:850px){.navlinks{display:none}.grid,.pricing,.idea{grid-template-columns:1fr}.platforms{grid-template-columns:repeat(3,1fr)}.output-grid{grid-template-columns:1fr}}
-@media(max-width:520px){.hero{padding:70px 0 50px}.hero h1{letter-spacing:-2px}.dashboard{grid-template-columns:1fr 1fr}.reward-stats{grid-template-columns:1fr 1fr}.card{padding:18px}.nav{min-height:62px}}
+.close{position:absolute;right:17px;top:10px;font-size:26px;cursor:pointer;color:#aaa;background:none;border:0}
+.tabs{display:flex;gap:8px;margin:20px 0}
+.tab{flex:1;padding:10px;border-radius:9px;border:1px solid var(--border);background:transparent;color:white;cursor:pointer}
+.tab.active{background:rgba(57,255,136,.12);color:var(--green);border-color:var(--green)}
+.hidden{display:none!important}
+.muted{color:var(--muted)}
+.tiny{font-size:12px;color:var(--muted)}
+@media(max-width:850px){
+.navlinks{display:none}
+.grid,.pricing,.idea{grid-template-columns:1fr}
+.platforms{grid-template-columns:repeat(3,1fr)}
+.output-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+.hero{padding:70px 0 50px}
+.hero h1{letter-spacing:-2px}
+.dashboard{grid-template-columns:1fr 1fr}
+.reward-stats{grid-template-columns:1fr 1fr}
+.card{padding:18px}
+.nav{min-height:62px}
+}
 </style>
 </head>
+
 <body>
-<header><div class="container nav">
+
+<header>
+<div class="container nav">
 <a href="#home" class="logo">BZAT<span>.ai</span></a>
-<nav class="navlinks"><a href="#tools">AI Tools</a><a href="#studio">Creator Studio</a><a href="#team">AI Team</a><a href="#rewards">Rewards</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></nav>
-<div class="nav-actions"><button class="btn secondary smallbtn" id="navLogin" onclick="openAuth('login')">Sign In</button><button class="btn primary smallbtn" id="navSignup" onclick="openAuth('signup')">Create Account</button><button class="btn secondary smallbtn hidden" id="navDashboard" onclick="document.querySelector('#account').scrollIntoView()">My Account</button></div>
-</div></header>
+
+<nav class="navlinks">
+<a href="#tools">AI Tools</a>
+<a href="#studio">Creator Studio</a>
+<a href="#team">AI Team</a>
+<a href="#rewards">Rewards</a>
+<a href="#pricing">Pricing</a>
+<a href="#faq">FAQ</a>
+</nav>
+
+<div class="nav-actions">
+<button class="btn secondary smallbtn" id="navLogin" onclick="openAuth('login')">Sign In</button>
+<button class="btn primary smallbtn" id="navSignup" onclick="openAuth('signup')">Create Account</button>
+<button class="btn secondary smallbtn hidden" id="navDashboard" onclick="document.querySelector('#account').scrollIntoView()">My Account</button>
+</div>
+</div>
+</header>
+
 <main>
-<section class="hero" id="home"><div class="container">
+
+<section class="hero" id="home">
+<div class="container">
 <div class="badge">⚡ AI CONTENT CREATION PLATFORM</div>
 <h1>One Idea.<br><span>Every Platform.</span></h1>
 <p>Create articles, videos, social posts, captions, hashtags and creative prompts from one simple idea.</p>
 <p style="font-size:16px;color:var(--green);font-weight:700">Create Once. Publish Everywhere.</p>
-<div class="btnrow"><a href="#studio" class="btn primary">Start Creating</a><a href="#rewards" class="btn secondary">🎁 BZAT Rewards</a></div>
-</div></section>
+<div class="btnrow">
+<a href="#studio" class="btn primary">Start Creating</a>
+<a href="#rewards" class="btn secondary">🎁 BZAT Rewards</a>
+</div>
+</div>
+</section>
 
-<section id="tools"><div class="container">
-<div class="section-title"><h2>AI Content Toolkit</h2><p>One workspace for your everyday content creation.</p></div>
+<section id="tools">
+<div class="container">
+<div class="section-title">
+<h2>AI Content Toolkit</h2>
+<p>One workspace for your everyday content creation.</p>
+</div>
+
 <div class="grid">
-<div class="card"><div class="icon">✍️</div><h3>AI Writing</h3><p>Generate articles, blogs, product descriptions and marketing copy.</p><a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Write Now</a></div>
-<div class="card"><div class="icon">🎬</div><h3>Video Scripts</h3><p>Create hooks, short-video scripts, voiceovers and scene prompts.</p><a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Create Script</a></div>
-<div class="card"><div class="icon">#️⃣</div><h3>Captions & Hashtags</h3><p>Prepare platform-ready captions and hashtag sets.</p><a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Create Caption</a></div>
-<div class="card"><div class="icon">📱</div><h3>Social Media</h3><p>Adapt ideas for Instagram, Facebook, TikTok and YouTube.</p></div>
-<div class="card"><div class="icon">🧠</div><h3>Creative Prompts</h3><p>Turn a simple concept into a detailed production prompt.</p></div>
-<div class="card"><div class="icon">🖼️</div><h3>AI Image Tool</h3><p>Generate an image prompt and connect to the image service when its API contract is configured.</p><a href="#image" class="btn secondary smallbtn" style="margin-top:15px">Open Image Tool</a></div>
-</div></div></section>
+<div class="card">
+<div class="icon">✍️</div>
+<h3>AI Writing</h3>
+<p>Generate articles, blogs, product descriptions and marketing copy.</p>
+<a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Write Now</a>
+</div>
 
-<section id="studio"><div class="container">
-<div class="section-title"><h2>BZAT.ai Creator Studio</h2><p>Sign in to generate content. Your account and daily usage are checked by the BZAT.ai Cloudflare API.</p></div>
+<div class="card">
+<div class="icon">🎬</div>
+<h3>Video Scripts</h3>
+<p>Create hooks, short-video scripts, voiceovers and scene prompts.</p>
+<a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Create Script</a>
+</div>
+
+<div class="card">
+<div class="icon">#️⃣</div>
+<h3>Captions & Hashtags</h3>
+<p>Prepare platform-ready captions and hashtag sets.</p>
+<a href="#studio" class="btn primary smallbtn" style="margin-top:15px">Create Caption</a>
+</div>
+
+<div class="card">
+<div class="icon">📱</div>
+<h3>Social Media</h3>
+<p>Adapt ideas for Instagram, Facebook, TikTok and YouTube.</p>
+</div>
+
+<div class="card">
+<div class="icon">🧠</div>
+<h3>Creative Prompts</h3>
+<p>Turn a simple concept into a detailed production prompt.</p>
+</div>
+
+<div class="card">
+<div class="icon">🖼️</div>
+<h3>AI Image Tool</h3>
+<p>Generate an image prompt and connect to the image service when its API contract is configured.</p>
+<a href="#image" class="btn secondary smallbtn" style="margin-top:15px">Open Image Tool</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="studio">
+<div class="container">
+<div class="section-title">
+<h2>BZAT.ai Creator Studio</h2>
+<p>Sign in to generate content. Your account and daily usage are checked by the BZAT.ai Cloudflare API.</p>
+</div>
+
 <div class="card studiobox">
-<div id="studioSignedOut" class="accountbar"><div><h3>Creator access required</h3><div class="accountinfo">Create an account or sign in to use AI generation.</div></div><button class="btn primary" onclick="openAuth('signup')">Create Free Account</button></div>
+
+<div id="studioSignedOut" class="accountbar">
+<div>
+<h3>Creator access required</h3>
+<div class="accountinfo">Create an account or sign in to use AI generation.</div>
+</div>
+<button class="btn primary" onclick="openAuth('signup')">Create Free Account</button>
+</div>
+
 <div id="studioSignedIn" class="hidden">
-<div class="accountbar"><div><h3 id="studioWelcome">Welcome</h3><div class="accountinfo" id="trialText">Checking your plan…</div></div><div class="usage" id="usageText">Daily usage: —</div></div>
-<div class="formgroup"><label for="contentType">What do you want to create?</label><select id="contentType">
-<option value="article">Blog Article</option><option value="video">Short Video Script</option><option value="social">Social Media Post</option><option value="caption">Caption & Hashtags</option><option value="marketing">Marketing Copy</option><option value="prompt">AI Image / Video Prompt</option>
-</select></div>
-<div class="formgroup"><label for="ideaInput">Your Idea or Topic</label><textarea id="ideaInput" maxlength="12000" placeholder="Example: 5 useful AI tools for small businesses. Mention your audience, platform and tone if you have a preference."></textarea></div>
-<div class="btnrow" style="justify-content:flex-start;margin-top:10px"><button class="btn primary" id="generateBtn" onclick="generateContent()">Generate with AI</button><button class="btn secondary" onclick="clearContent()">Clear</button></div>
-<div id="generateLoading" class="loading">Creating your content…</div><div id="generateStatus" class="status" role="status"></div>
-<div class="output-grid">
-<div class="output"><h4>AI Result <button class="copybtn" onclick="copyResult()">Copy</button></h4><p id="contentResult" class="result result-empty">Your generated result will appear here.</p></div>
-<div class="output"><h4>Quick Tip</h4><p>Be specific about your target audience, platform, language and tone. More context usually produces more useful content.</p></div>
+<div class="accountbar">
+<div>
+<h3 id="studioWelcome">Welcome</h3>
+<div class="accountinfo" id="trialText">Checking your plan…</div>
 </div>
+<div class="usage" id="usageText">Daily usage: —</div>
 </div>
-</div></div></section>
 
-<!-- NEW: BZAT.ai VIRTUAL AI TEAM -->
-<section id="team"><div class="container">
-<div class="section-title"><h2>BZAT.ai AI Team</h2><p>Your virtual business team. Give one task and receive a coordinated report from five AI specialists.</p></div>
-<div class="card studiobox">
-<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
-<div class="output"><h4>🧭 AI Manager</h4><p>Plans priorities, workflow and business strategy.</p></div>
-<div class="output"><h4>✍️ Content Writer</h4><p>Creates articles, posts, scripts and customer content.</p></div>
-<div class="output"><h4>📣 Marketing Manager</h4><p>Develops campaigns, audiences and promotion ideas.</p></div>
-<div class="output"><h4>🔎 SEO Specialist</h4><p>Suggests keywords, titles and search improvements.</p></div>
-<div class="output"><h4>💬 Customer Support</h4><p>Prepares customer replies, FAQs and support guidance.</p></div>
+<div class="formgroup">
+<label for="contentType">What do you want to create?</label>
+<select id="contentType">
+<option value="article">Blog Article</option>
+<option value="video">Short Video Script</option>
+<option value="social">Social Media Post</option>
+<option value="caption">Caption & Hashtags</option>
+<option value="marketing">Marketing Copy</option>
+<option value="prompt">AI Image / Video Prompt</option>
+</select>
 </div>
+
+<div class="formgroup">
+<label for="ideaInput">Your Idea or Topic</label>
+<textarea id="ideaInput" maxlength="12000" placeholder="Example: 5 useful AI tools for small businesses. Mention your audience, platform and tone if you have a preference."></textarea>
+</div>
+
+<div class="btnrow" style="justify-content:flex-start;margin-top:10px">
+<button class="btn primary" id="generateBtn" onclick="generateContent()">Generate with AI</button>
+<button class="btn secondary" onclick="clearContent()">Clear</button>
+</div>
+
+<div id="generateLoading" class="loading">Creating your content…</div>
+<div id="generateStatus" class="status" role="status"></div>
+
+<div class="output-grid">
+<div class="output">
+<h4>AI Result <button class="copybtn" onclick="copyResult()">Copy</button></h4>
+<p id="contentResult" class="result result-empty">Your generated result will appear here.</p>
+</div>
+
+<div class="output">
+<h4>Quick Tip</h4>
+<p>Be specific about your target audience, platform, language and tone. More context usually produces more useful content.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="team">
+<div class="container">
+<div class="section-title">
+<h2>BZAT.ai AI Team</h2>
+<p>Your virtual business team. Give one task and receive a coordinated report from five AI specialists.</p>
+</div>
+
+<div class="card studiobox">
+
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px">
+
+<div class="output">
+<h4>🧭 AI Manager</h4>
+<p>Plans priorities, workflow and business strategy.</p>
+</div>
+
+<div class="output">
+<h4>✍️ Content Writer</h4>
+<p>Creates articles, posts, scripts and customer content.</p>
+</div>
+
+<div class="output">
+<h4>📣 Marketing Manager</h4>
+<p>Develops campaigns, audiences and promotion ideas.</p>
+</div>
+
+<div class="output">
+<h4>🔎 SEO Specialist</h4>
+<p>Suggests keywords, titles and search improvements.</p>
+</div>
+
+<div class="output">
+<h4>💬 Customer Support</h4>
+<p>Prepares customer replies, FAQs and support guidance.</p>
+</div>
+
+</div>
+
 <div id="teamSignedOut" class="accountbar" style="margin-top:20px">
-<div><h3>Sign in to access your AI Team</h3><p class="accountinfo">Your creator account is required to request a team report.</p></div>
+<div>
+<h3>Sign in to access your AI Team</h3>
+<p class="accountinfo">Your creator account is required to request a team report.</p>
+</div>
 <button class="btn primary" onclick="openAuth('login')">Sign In</button>
 </div>
+
 <div id="teamSignedIn" class="hidden">
+
 <div class="formgroup" style="margin-top:22px">
 <label for="teamTask">What should your AI Team work on?</label>
 <textarea id="teamTask" maxlength="12000" placeholder="Example: Plan the launch of a new product in Pakistan. Prepare a marketing strategy, social media content, SEO keywords and customer FAQs."></textarea>
 </div>
+
 <button class="btn primary" id="teamBtn" onclick="runVirtualTeam()">Ask My AI Team</button>
+
 <div id="teamLoading" class="loading">Your AI Team is working on the report…</div>
 <div id="teamStatus" class="status" role="status"></div>
+
 <div id="teamReportWrap" class="output" style="display:none;margin-top:18px">
-<div class="toolbar"><h3>AI Team Business Report</h3><button class="copybtn" onclick="copyTeamReport()">Copy Report</button></div>
+<div class="toolbar">
+<h3>AI Team Business Report</h3>
+<button class="copybtn" onclick="copyTeamReport()">Copy Report</button>
+</div>
 <p id="teamReport" class="result" style="white-space:pre-wrap;overflow-wrap:anywhere"></p>
 </div>
-</div>
-<div class="notice">Important: This is a coordinated AI assistant, not autonomous employees. It provides advice and draft content. It does not independently publish posts, contact customers, spend money or perform external business actions.</div>
-</div>
-</div></section>
 
-<section id="image"><div class="container">
-<div class="section-title"><h2>AI Image Creator</h2><p>Generate an image using the authenticated BZAT.ai AI API.</p></div>
+</div>
+
+<div class="notice">
+Important: This is a coordinated AI assistant, not autonomous employees. It provides advice and draft content. It does not independently publish posts, contact customers, spend money or perform external business actions.
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="image">
+<div class="container">
+<div class="section-title">
+<h2>AI Image Creator</h2>
+<p>Generate an image using the authenticated BZAT.ai AI API.</p>
+</div>
+
 <div class="card imagebox">
-<div class="formgroup"><label for="imagePrompt">Image Prompt</label><textarea id="imagePrompt" placeholder="A futuristic creator studio, cinematic lighting, premium editorial composition…"></textarea></div>
-<div class="formgroup"><label for="aspectRatio">Aspect Ratio</label><select id="aspectRatio"><option value="1:1">1:1 — Square</option><option value="16:9">16:9 — Landscape</option><option value="9:16">9:16 — Reels / Shorts</option></select></div>
+
+<div class="formgroup">
+<label for="imagePrompt">Image Prompt</label>
+<textarea id="imagePrompt" placeholder="A futuristic creator studio, cinematic lighting, premium editorial composition…"></textarea>
+</div>
+
+<div class="formgroup">
+<label for="aspectRatio">Aspect Ratio</label>
+<select id="aspectRatio">
+<option value="1:1">1:1 — Square</option>
+<option value="16:9">16:9 — Landscape</option>
+<option value="9:16">9:16 — Reels / Shorts</option>
+</select>
+</div>
+
+<!-- FIXED: Image generation button added -->
+<button class="btn primary" id="imageBtn" onclick="generateImage()">Generate AI Image</button>
+
 <div id="imageLoading" class="loading">Generating your image…</div>
 <div id="imageStatus" class="status" role="status"></div>
-<div id="imagePreview" class="preview">Your generated image will appear here.</div><div class="btnrow" id="imageDownloadRow" style="display:none;justify-content:flex-start"><a id="imageDownload" class="btn secondary" download="bzat-ai-image.png">⬇ Download Image</a></div>
-</div></div></section>
 
-<section id="account"><div class="container">
-<div class="section-title"><h2>Your Creator Account</h2><p>Account details and usage come from the connected API.</p></div>
+<div id="imagePreview" class="preview">Your generated image will appear here.</div>
+
+<div class="btnrow" id="imageDownloadRow" style="display:none;justify-content:flex-start">
+<a id="imageDownload" class="btn secondary" download="bzat-ai-image.png">⬇ Download Image</a>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="account">
+<div class="container">
+<div class="section-title">
+<h2>Your Creator Account</h2>
+<p>Account details and usage come from the connected API.</p>
+</div>
+
 <div class="card studiobox">
-<div id="accountEmpty" class="accountbar"><div><h3>Not signed in</h3><p class="accountinfo">Sign in to view your account dashboard.</p></div><button class="btn primary" onclick="openAuth('login')">Sign In</button></div>
+
+<div id="accountEmpty" class="accountbar">
+<div>
+<h3>Not signed in</h3>
+<p class="accountinfo">Sign in to view your account dashboard.</p>
+</div>
+<button class="btn primary" onclick="openAuth('login')">Sign In</button>
+</div>
+
 <div id="accountPanel" class="hidden">
-<div class="accountbar"><div><h3>Creator Dashboard</h3><div class="accountinfo" id="accountEmail"></div></div><button class="btn secondary smallbtn" onclick="logout()">Sign Out</button></div>
+
+<div class="accountbar">
+<div>
+<h3>Creator Dashboard</h3>
+<div class="accountinfo" id="accountEmail"></div>
+</div>
+<button class="btn secondary smallbtn" onclick="logout()">Sign Out</button>
+</div>
+
 <div class="dashboard">
-<div class="stat"><strong id="statUsed">—</strong><span>Today's generations used</span></div>
-<div class="stat"><strong id="statRemaining">—</strong><span>Generations remaining today</span></div>
-<div class="stat"><strong id="statTrial">—</strong><span>Trial status</span></div>
+<div class="stat">
+<strong id="statUsed">—</strong>
+<span>Today's generations used</span>
 </div>
+
+<div class="stat">
+<strong id="statRemaining">—</strong>
+<span>Generations remaining today</span>
+</div>
+
+<div class="stat">
+<strong id="statTrial">—</strong>
+<span>Trial status</span>
+</div>
+</div>
+
 <div id="accountStatus" class="status" role="status"></div>
-</div>
-</div></div></section>
 
-<section id="rewards"><div class="container">
-<div class="section-title"><h2>BZAT Rewards</h2><p>A future creator rewards and referral programme.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="rewards">
+<div class="container">
+<div class="section-title">
+<h2>BZAT Rewards</h2>
+<p>A future creator rewards and referral programme.</p>
+</div>
+
 <div class="rewards-hero">
-<div class="badge">🎁 BZAT CREATOR COMMUNITY</div><h3>Grow Together. Create Together.</h3>
-<p class="muted" style="max-width:650px;margin:12px auto">The rewards dashboard is planned. Referral tracking, points, withdrawals and reward balances are not active yet, so no rewards are being credited at this stage.</p>
+<div class="badge">🎁 BZAT CREATOR COMMUNITY</div>
+<h3>Grow Together. Create Together.</h3>
+
+<p class="muted" style="max-width:650px;margin:12px auto">
+The rewards dashboard is planned. Referral tracking, points, withdrawals and reward balances are not active yet, so no rewards are being credited at this stage.
+</p>
+
 <div class="reward-stats">
-<div class="stat"><strong>Coming Soon</strong><span>Creator points</span></div><div class="stat"><strong>Coming Soon</strong><span>Referral tracking</span></div><div class="stat"><strong>Coming Soon</strong><span>Reward redemption</span></div>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Creator points</span>
 </div>
-<div class="notice">Important: Do not advertise referral commissions or cash payouts as active until the rewards backend, eligibility rules and payout process have been implemented.</div>
-</div></div></section>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Referral tracking</span>
+</div>
+<div class="stat">
+<strong>Coming Soon</strong>
+<span>Reward redemption</span>
+</div>
+</div>
 
-<section id="pricing"><div class="container">
-<div class="section-title"><h2>Simple Pricing</h2><p>Choose a plan when paid subscriptions and payment processing are ready.</p></div>
+<div class="notice">
+Important: Do not advertise referral commissions or cash payouts as active until the rewards backend, eligibility rules and payout process have been implemented.
+</div>
+</div>
+</div>
+</section>
+
+<section id="pricing">
+<div class="container">
+<div class="section-title">
+<h2>Simple Pricing</h2>
+<p>Choose a plan when paid subscriptions and payment processing are ready.</p>
+</div>
+
 <div class="pricing">
-<div class="card price"><h3>Free Trial</h3><div class="amount">20 Days</div><ul><li>Account signup</li><li>Up to 5 generations per day</li><li>AI writing tools during active trial</li></ul><button class="btn primary" onclick="openAuth('signup')">Get Started</button></div>
-<div class="card price"><h3>Creator</h3><div class="amount">Coming Soon</div><ul><li>Planned creator features</li><li>Expanded usage limits</li><li>Content workspace</li></ul><button class="btn secondary" disabled>Payments not active</button></div>
-<div class="card price"><h3>Pro</h3><div class="amount">Coming Soon</div><ul><li>Planned advanced tools</li><li>Higher usage limits</li><li>Future priority features</li></ul><button class="btn secondary" disabled>Payments not active</button></div>
-</div>
-<div class="notice">The 20-day trial and daily limit are enforced by the current Cloudflare worker configuration. The trial start date must be configured in Cloudflare as TRIAL_START_AT. Paid plans and credits are not yet connected to a payment system.</div>
-</div></section>
 
-<section id="faq"><div class="container">
-<div class="section-title"><h2>Frequently Asked Questions</h2><p>What you should know before using BZAT.ai.</p></div>
+<div class="card price">
+<h3>Free Trial</h3>
+<div class="amount">20 Days</div>
+<ul>
+<li>Account signup</li>
+<li>Up to 5 generations per day</li>
+<li>AI writing tools during active trial</li>
+</ul>
+<button class="btn primary" onclick="openAuth('signup')">Get Started</button>
+</div>
+
+<div class="card price">
+<h3>Creator</h3>
+<div class="amount">Coming Soon</div>
+<ul>
+<li>Planned creator features</li>
+<li>Expanded usage limits</li>
+<li>Content workspace</li>
+</ul>
+<button class="btn secondary" disabled>Payments not active</button>
+</div>
+
+<div class="card price">
+<h3>Pro</h3>
+<div class="amount">Coming Soon</div>
+<ul>
+<li>Planned advanced tools</li>
+<li>Higher usage limits</li>
+<li>Future priority features</li>
+</ul>
+<button class="btn secondary" disabled>Payments not active</button>
+</div>
+
+</div>
+
+<div class="notice">
+The 20-day trial and daily limit are enforced by the current Cloudflare worker configuration. The trial start date must be configured in Cloudflare as TRIAL_START_AT. Paid plans and credits are not yet connected to a payment system.
+</div>
+
+</div>
+</section>
+
+<section id="faq">
+<div class="container">
+<div class="section-title">
+<h2>Frequently Asked Questions</h2>
+<p>What you should know before using BZAT.ai.</p>
+</div>
+
 <div class="faq">
-<details><summary>How do I start?</summary><p>Create an account, sign in, enter your idea in Creator Studio and select the content type.</p></details>
-<details><summary>Is an account required?</summary><p>Yes. The current API requires an authenticated account before generating content.</p></details>
-<details><summary>How many free generations are available?</summary><p>The current worker is configured for up to five generations per user per day while the 20-day trial is active.</p></details>
-<details><summary>Are paid plans available?</summary><p>Not yet. Pricing cards are informational only. No payment is collected on this website.</p></details>
-<details><summary>Can I generate downloadable AI images?</summary><p>Image generation uses the image action available in the BZAT.ai content API. Availability depends on the configured model and provider response.</p></details>
-<details><summary>Are BZAT Rewards active?</summary><p>No. The rewards programme is planned, but referral tracking, points and payouts have not been implemented.</p></details>
-<details><summary>What does the AI Team do?</summary><p>The AI Team generates one coordinated business report from five specialist perspectives. It does not independently execute business actions.</p></details>
-</div></div></section>
+
+<details>
+<summary>How do I start?</summary>
+<p>Create an account, sign in, enter your idea in Creator Studio and select the content type.</p>
+</details>
+
+<details>
+<summary>Is an account required?</summary>
+<p>Yes. The current API requires an authenticated account before generating content.</p>
+</details>
+
+<details>
+<summary>How many free generations are available?</summary>
+<p>The current worker is configured for up to five generations per user per day while the 20-day trial is active.</p>
+</details>
+
+<details>
+<summary>Are paid plans available?</summary>
+<p>Not yet. Pricing cards are informational only. No payment is collected on this website.</p>
+</details>
+
+<details>
+<summary>Can I generate downloadable AI images?</summary>
+<p>Image generation uses the image action available in the BZAT.ai content API. Availability depends on the configured model and provider response.</p>
+</details>
+
+<details>
+<summary>Are BZAT Rewards active?</summary>
+<p>No. The rewards programme is planned, but referral tracking, points and payouts have not been implemented.</p>
+</details>
+
+<details>
+<summary>What does the AI Team do?</summary>
+<p>The AI Team generates one coordinated business report from five specialist perspectives. It does not independently execute business actions.</p>
+</details>
+
+</div>
+</div>
+</section>
+
 </main>
-<footer><div class="container footergrid"><div><strong style="color:var(--green)">BZAT.ai</strong><p>© <span id="year"></span> BZAT.ai. Create Once. Publish Everywhere.</p></div><div>Built for creators · <a href="#home">Back to top ↑</a></div></div></footer>
+
+<footer>
+<div class="container footergrid">
+<div>
+<strong style="color:var(--green)">BZAT.ai</strong>
+<p>© <span id="year"></span> BZAT.ai. Create Once. Publish Everywhere.</p>
+</div>
+<div>Built for creators · <a href="#home">Back to top ↑</a></div>
+</div>
+</footer>
 
 <div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-<div class="modalbox"><button class="close" onclick="closeAuth()" aria-label="Close">&times;</button>
-<h2 id="authTitle">Welcome to BZAT.ai</h2><p class="muted" id="authSubtitle">Sign in to your creator account.</p>
-<div class="tabs"><button class="tab active" id="loginTab" onclick="setAuthMode('login')">Sign In</button><button class="tab" id="signupTab" onclick="setAuthMode('signup')">Create Account</button></div>
+<div class="modalbox">
+
+<button class="close" onclick="closeAuth()" aria-label="Close">&times;</button>
+
+<h2 id="authTitle">Welcome to BZAT.ai</h2>
+<p class="muted" id="authSubtitle">Sign in to your creator account.</p>
+
+<div class="tabs">
+<button class="tab active" id="loginTab" onclick="setAuthMode('login')">Sign In</button>
+<button class="tab" id="signupTab" onclick="setAuthMode('signup')">Create Account</button>
+</div>
+
 <form id="authForm" onsubmit="submitAuth(event)">
-<div class="formgroup"><label for="authEmail">Email Address</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com"></div>
-<div class="formgroup"><label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="10–128 characters"></div>
+
+<div class="formgroup">
+<label for="authEmail">Email Address</label>
+<input id="authEmail" type="email" autocomplete="email" required maxlength="254" placeholder="you@example.com">
+</div>
+
+<div class="formgroup">
+<label for="authPassword">Password</label>
+<input id="authPassword" type="password" autocomplete="current-password" required minlength="10" maxlength="128" placeholder="10–128 characters">
+</div>
+
 <p id="authHint" class="tiny">Use your registered email and password.</p>
+
 <button class="btn primary" id="authSubmit" type="submit" style="width:100%;margin-top:16px">Sign In</button>
-<div id="authLoading" class="loading">Please wait…</div><div id="authStatus" class="status" role="status"></div>
+
+<div id="authLoading" class="loading">Please wait…</div>
+<div id="authStatus" class="status" role="status"></div>
+
 </form>
-</div></div>
+</div>
+</div>
 
 <script>
 "use strict";
+
 const API_BASE = "https://bzat-ai-api-2.bzat-ads.workers.dev";
 const TOKEN_KEY = "bzat_ai_session_v1";
+
 let authMode = "login";
 let currentUser = null;
 let currentUsage = null;
 let currentTrial = null;
 
-function getToken(){try{return localStorage.getItem(TOKEN_KEY)||"";}catch(e){return "";}}
-function saveToken(token){try{localStorage.setItem(TOKEN_KEY,token);}catch(e){throw new Error("This browser could not save your sign-in session. Enable site storage and try again.");}}
-function removeToken(){try{localStorage.removeItem(TOKEN_KEY);}catch(e){}}
-async function apiRequest(payload, authenticated=true){
+function getToken(){
+  try{
+    return localStorage.getItem(TOKEN_KEY)||"";
+  }catch(e){
+    return "";
+  }
+}
+
+function saveToken(token){
+  try{
+    localStorage.setItem(TOKEN_KEY,token);
+  }catch(e){
+    throw new Error("This browser could not save your sign-in session. Enable site storage and try again.");
+  }
+}
+
+function removeToken(){
+  try{
+    localStorage.removeItem(TOKEN_KEY);
+  }catch(e){}
+}
+
+async function apiRequest(payload,authenticated=true){
   const headers={"Content-Type":"application/json"};
-  if(authenticated && getToken()) headers.Authorization="Bearer "+getToken();
+
+  if(authenticated && getToken()){
+    headers.Authorization="Bearer "+getToken();
+  }
+
   let response;
-  try{response=await fetch(API_BASE,{method:"POST",headers,body:JSON.stringify(payload)});}
-  catch(e){throw new Error("Could not connect to BZAT.ai API. Check your internet connection or Cloudflare worker status.");}
+
+  try{
+    response=await fetch(API_BASE,{
+      method:"POST",
+      headers,
+      body:JSON.stringify(payload)
+    });
+  }catch(e){
+    throw new Error("Could not connect to BZAT.ai API. Check your internet connection or Cloudflare worker status.");
+  }
+
   let data={};
-  try{data=await response.json();}catch(e){throw new Error("The API returned an unreadable response.");}
-  if(!response.ok || data.success===false) throw new Error(data.error||("Request failed ("+response.status+")."));
+
+  try{
+    data=await response.json();
+  }catch(e){
+    throw new Error("The API returned an unreadable response.");
+  }
+
+  if(!response.ok || data.success===false){
+    throw new Error(data.error||("Request failed ("+response.status+")."));
+  }
+
   return data;
 }
+
 function setStatus(id,message,type=""){
-  const el=document.getElementById(id);if(!el)return;
-  el.textContent=message;el.className="status"+(type?" "+type:"");
+  const el=document.getElementById(id);
+  if(!el)return;
+
+  el.textContent=message;
+  el.className="status"+(type?" "+type:"");
 }
+
 function setBusy(buttonId,loadingId,busy,label){
-  const button=document.getElementById(buttonId),loading=document.getElementById(loadingId);
+  const button=document.getElementById(buttonId);
+  const loading=document.getElementById(loadingId);
+
   if(button)button.disabled=busy;
   if(loading)loading.style.display=busy?"block":"none";
   if(button && label)button.textContent=busy?"Please wait…":label;
 }
+
 function openAuth(mode="login"){
-  setAuthMode(mode);document.getElementById("authModal").classList.add("active");
+  setAuthMode(mode);
+  document.getElementById("authModal").classList.add("active");
   document.getElementById("authStatus").textContent="";
-  setTimeout(()=>document.getElementById("authEmail").focus(),50);
+
+  setTimeout(()=>{
+    document.getElementById("authEmail").focus();
+  },50);
 }
-function closeAuth(){document.getElementById("authModal").classList.remove("active");}
+
+function closeAuth(){
+  document.getElementById("authModal").classList.remove("active");
+}
+
 function setAuthMode(mode){
   authMode=mode;
+
   const signup=mode==="signup";
+
   document.getElementById("authTitle").textContent=signup?"Create your BZAT.ai account":"Welcome back";
   document.getElementById("authSubtitle").textContent=signup?"Join BZAT.ai and start creating.":"Sign in to your creator account.";
   document.getElementById("authSubmit").textContent=signup?"Create Account":"Sign In";
   document.getElementById("authPassword").autocomplete=signup?"new-password":"current-password";
   document.getElementById("authHint").textContent=signup?"Password must be 10–128 characters.":"Use your registered email and password.";
+
   document.getElementById("loginTab").classList.toggle("active",!signup);
   document.getElementById("signupTab").classList.toggle("active",signup);
+
   setStatus("authStatus","");
 }
+
 async function submitAuth(event){
   event.preventDefault();
+
   const email=document.getElementById("authEmail").value.trim();
   const password=document.getElementById("authPassword").value;
-  if(password.length<10||password.length>128){setStatus("authStatus","Password must be 10 to 128 characters.","error");return;}
+
+  if(password.length<10||password.length>128){
+    setStatus("authStatus","Password must be 10 to 128 characters.","error");
+    return;
+  }
+
   setBusy("authSubmit","authLoading",true,authMode==="signup"?"Create Account":"Sign In");
+
   try{
-    const data=await apiRequest({action:authMode,email,password},false);
-    if(!data.token||!data.user)throw new Error("The API did not return a valid session.");
-    saveToken(data.token);currentUser=data.user;currentTrial=data.trial||null;
-    closeAuth();document.getElementById("authForm").reset();updateAuthUI();await loadAccount();
+    const data=await apiRequest({
+      action:authMode,
+      email,
+      password
+    },false);
+
+    if(!data.token||!data.user){
+      throw new Error("The API did not return a valid session.");
+    }
+
+    saveToken(data.token);
+    currentUser=data.user;
+    currentTrial=data.trial||null;
+
+    closeAuth();
+    document.getElementById("authForm").reset();
+
+    updateAuthUI();
+    await loadAccount();
+
     document.getElementById("studio").scrollIntoView({behavior:"smooth"});
-  }catch(error){setStatus("authStatus",error.message,"error");}
-  finally{setBusy("authSubmit","authLoading",false,authMode==="signup"?"Create Account":"Sign In");}
+
+  }catch(error){
+    setStatus("authStatus",error.message,"error");
+  }finally{
+    setBusy("authSubmit","authLoading",false,authMode==="signup"?"Create Account":"Sign In");
+  }
 }
+
 function updateAuthUI(){
   const signed=!!currentUser;
+
   document.getElementById("navLogin").classList.toggle("hidden",signed);
   document.getElementById("navSignup").classList.toggle("hidden",signed);
   document.getElementById("navDashboard").classList.toggle("hidden",!signed);
+
   document.getElementById("studioSignedOut").classList.toggle("hidden",signed);
   document.getElementById("studioSignedIn").classList.toggle("hidden",!signed);
+
   document.getElementById("teamSignedOut").classList.toggle("hidden",signed);
   document.getElementById("teamSignedIn").classList.toggle("hidden",!signed);
+
   document.getElementById("accountEmpty").classList.toggle("hidden",signed);
   document.getElementById("accountPanel").classList.toggle("hidden",!signed);
+
   if(signed){
     document.getElementById("studioWelcome").textContent="Welcome, "+currentUser.email;
     document.getElementById("accountEmail").textContent=currentUser.email;
   }
 }
+
 function renderUsage(usage,trial){
-  currentUsage=usage||null;currentTrial=trial||currentTrial;
+  currentUsage=usage||null;
+  currentTrial=trial||currentTrial;
+
   if(usage){
-    document.getElementById("usageText").textContent=`Today: ${usage.used}/${usage.limit} generations · ${usage.remaining} left`;
+    document.getElementById("usageText").textContent=
+      `Today: ${usage.used}/${usage.limit} generations · ${usage.remaining} left`;
+
     document.getElementById("statUsed").textContent=usage.used;
     document.getElementById("statRemaining").textContent=usage.remaining;
   }
+
   const active=!!(trial&&trial.active);
-  document.getElementById("trialText").textContent=trial?.message||(active?"Free trial active":"Trial status unavailable");
+
+  document.getElementById("trialText").textContent=
+    trial?.message||(active?"Free trial active":"Trial status unavailable");
+
   document.getElementById("statTrial").textContent=active?"Active":"Inactive";
 }
+
 async function loadAccount(){
   if(!getToken())return;
+
   try{
     const data=await apiRequest({action:"account"});
-    currentUser=data.user;currentTrial=data.trial;
-    renderUsage(data.usage,data.trial);updateAuthUI();
+
+    currentUser=data.user;
+    currentTrial=data.trial;
+
+    renderUsage(data.usage,data.trial);
+    updateAuthUI();
+
     setStatus("accountStatus","Account details loaded from BZAT.ai API.","ok");
+
   }catch(error){
-    if(/login|unauthorized|session/i.test(error.message)){removeToken();currentUser=null;updateAuthUI();}
+
+    if(/login|unauthorized|session/i.test(error.message)){
+      removeToken();
+      currentUser=null;
+      updateAuthUI();
+    }
+
     setStatus("accountStatus",error.message,"error");
   }
 }
+
 async function logout(){
-  try{if(getToken())await apiRequest({action:"logout"});}catch(e){}
-  removeToken();currentUser=null;currentUsage=null;currentTrial=null;updateAuthUI();
+  try{
+    if(getToken()){
+      await apiRequest({action:"logout"});
+    }
+  }catch(e){}
+
+  removeToken();
+
+  currentUser=null;
+  currentUsage=null;
+  currentTrial=null;
+
+  updateAuthUI();
+
   document.getElementById("usageText").textContent="Daily usage: —";
+
   setStatus("accountStatus","You have signed out.","ok");
 }
+
 function buildInstruction(kind,idea){
+
   const styles={
     article:"Create a well-structured, original blog article with an engaging title, introduction, useful headings, practical details and a concise conclusion.",
+
     video:"Create a short-form video package: 3 hook options, a compelling 30–60 second script, scene-by-scene visual directions, voiceover and a closing call to action.",
+
     social:"Create 3 platform-ready social media post variations. Include a strong opening, useful body copy and a natural call to action.",
+
     caption:"Create 5 concise caption options and 15 relevant hashtags. Avoid spammy or irrelevant tags.",
+
     marketing:"Create persuasive but truthful marketing copy with a headline, benefits, audience fit and call to action. Do not invent product claims.",
+
     prompt:"Create a detailed production-ready AI image or video prompt. Include subject, setting, composition, lighting, camera perspective, style and aspect-ratio guidance."
   };
-  return `${styles[kind]||styles.article}\n\nUser's idea/topic:\n${idea}\n\nUse clear formatting. Do not invent facts, statistics, endorsements or guarantees. If information is missing, state assumptions briefly.`;
+
+  return `${styles[kind]||styles.article}
+
+User's idea/topic:
+${idea}
+
+Use clear formatting. Do not invent facts, statistics, endorsements or guarantees. If information is missing, state assumptions briefly.`;
 }
+
 async function generateContent(){
-  if(!currentUser||!getToken()){openAuth("login");return;}
+
+  if(!currentUser||!getToken()){
+    openAuth("login");
+    return;
+  }
+
   const idea=document.getElementById("ideaInput").value.trim();
   const kind=document.getElementById("contentType").value;
-  if(!idea){setStatus("generateStatus","Please enter an idea or topic.","error");return;}
+
+  if(!idea){
+    setStatus("generateStatus","Please enter an idea or topic.","error");
+    return;
+  }
+
   setBusy("generateBtn","generateLoading",true,"Generate with AI");
+
   setStatus("generateStatus","Sending your request securely…");
+
   document.getElementById("contentResult").textContent="Generating…";
   document.getElementById("contentResult").classList.remove("result-empty");
+
   try{
-    const data=await apiRequest({action:kind==="prompt"?"prompt":"writing",prompt:buildInstruction(kind,idea)});
-    const output=typeof data.output==="string"?data.output:JSON.stringify(data.output,null,2);
-    document.getElementById("contentResult").textContent=output||"The AI returned an empty result.";
-    if(data.usage)renderUsage(data.usage,data.trial);
+
+    const data=await apiRequest({
+      action:kind==="prompt"?"prompt":"writing",
+      prompt:buildInstruction(kind,idea)
+    });
+
+    const output=typeof data.output==="string"
+      ?data.output
+      :JSON.stringify(data.output,null,2);
+
+    document.getElementById("contentResult").textContent=
+      output||"The AI returned an empty result.";
+
+    if(data.usage){
+      renderUsage(data.usage,data.trial);
+    }
+
     setStatus("generateStatus","Content generated successfully.","ok");
+
     await loadAccount();
+
   }catch(error){
-    document.getElementById("contentResult").textContent="Generation could not be completed.";
+
+    document.getElementById("contentResult").textContent=
+      "Generation could not be completed.";
+
     setStatus("generateStatus",error.message,"error");
-    if(/login|unauthorized/i.test(error.message)){removeToken();currentUser=null;updateAuthUI();}
-  }finally{setBusy("generateBtn","generateLoading",false,"Generate with AI");}
+
+    if(/login|unauthorized/i.test(error.message)){
+      removeToken();
+      currentUser=null;
+      updateAuthUI();
+    }
+
+  }finally{
+
+    setBusy("generateBtn","generateLoading",false,"Generate with AI");
+
+  }
 }
+
 function clearContent(){
+
   document.getElementById("ideaInput").value="";
-  document.getElementById("contentResult").textContent="Your generated result will appear here.";
+
+  document.getElementById("contentResult").textContent=
+    "Your generated result will appear here.";
+
   document.getElementById("contentResult").classList.add("result-empty");
+
   setStatus("generateStatus","");
 }
+
 async function copyResult(){
+
   const text=document.getElementById("contentResult").textContent;
+
   if(!text||text==="Your generated result will appear here.")return;
-  try{await navigator.clipboard.writeText(text);setStatus("generateStatus","Result copied to clipboard.","ok");}
-  catch(e){setStatus("generateStatus","Copy is unavailable in this browser. Select and copy the result manually.","error");}
+
+  try{
+
+    await navigator.clipboard.writeText(text);
+
+    setStatus("generateStatus","Result copied to clipboard.","ok");
+
+  }catch(e){
+
+    setStatus("generateStatus","Copy is unavailable in this browser. Select and copy the result manually.","error");
+
+  }
 }
 
-/* NEW: COORDINATED VIRTUAL AI TEAM */
+/* BZAT.AI COORDINATED VIRTUAL AI TEAM */
+
 async function runVirtualTeam(){
-  if(!currentUser||!getToken()){openAuth("login");return;}
+
+  if(!currentUser||!getToken()){
+    openAuth("login");
+    return;
+  }
+
   const task=document.getElementById("teamTask").value.trim();
-  if(!task){setStatus("teamStatus","Please describe the task for your AI Team.","error");return;}
+
+  if(!task){
+    setStatus("teamStatus","Please describe the task for your AI Team.","error");
+    return;
+  }
+
   const reportWrap=document.getElementById("teamReportWrap");
   const report=document.getElementById("teamReport");
+
   reportWrap.style.display="none";
   report.textContent="";
+
   setBusy("teamBtn","teamLoading",true,"Ask My AI Team");
+
   setStatus("teamStatus","Your five AI specialists are preparing one coordinated report…");
-  const teamPrompt=`Act as a coordinated virtual business team supporting the founder of BZAT.ai. Analyze the task and produce a practical, specific report. Do not claim to have performed external actions or accessed live data. Clearly label assumptions and avoid invented statistics.
+
+  const teamPrompt=`Act as a coordinated virtual business team supporting the founder of BZAT.ai.
+
+Analyze the user's task and prepare one practical, detailed and coordinated business report.
+
+Work as these five specialists:
+
+1. AI MANAGER
+Analyze the task, identify the main objective, organize priorities and recommend a practical workflow.
+
+2. CONTENT WRITER
+Prepare relevant content, articles, social media posts, video scripts, captions or customer-facing messages where useful.
+
+3. MARKETING MANAGER
+Suggest the target audience, marketing strategy, promotion channels, campaign ideas and realistic ways to reach customers.
+
+4. SEO SPECIALIST
+Suggest relevant search keywords, SEO titles, meta descriptions, content topics and practical search optimization improvements where applicable.
+
 5. CUSTOMER SUPPORT
-Provide likely online shopping customer questions and helpful response drafts.
+Identify likely customer questions, prepare helpful response drafts and recommend ways to improve customer experience.
+
 6. CEO BRIEFING
-Summarize the best business decision and explain why.
+Summarize the most important business decision, explain the reasoning and identify risks or missing information.
+
 7. NEXT STEPS
 List practical actions in priority order. Clearly distinguish recommendations from actions the founder must perform.
-Use clear headings, useful detail and the user's language where appropriate.`;
-</CodeBlock>
+
+IMPORTANT CONTEXT:
+- BZAT.ai is an AI content creation platform.
+- If the user mentions BZAT Stocks Market, understand it as a Pakistan-based e-commerce online store selling products. It is NOT a stock exchange, stock trading service, investment company or brokerage.
+- Do not assume every task is about BZAT Stocks Market. Follow the actual task supplied by the user.
+- Use the user's language where appropriate, including English, Urdu or Roman Urdu.
+- Do not claim to have performed external actions, published content, contacted customers or accessed live data.
+- Do not invent statistics, sales figures, market research, customer feedback or guarantees.
+- Clearly label assumptions and explain when information is missing.
+- Give specific, useful recommendations instead of generic motivational advice.
+- Use clear headings, useful detail and practical examples.
+
+USER TASK:
+${task}`;
+
   try{
-    const data=await apiRequest({action:"writing",prompt:teamPrompt});
-    const output=typeof data.output==="string"?data.output:JSON.stringify(data.output,null,2);
+
+    const data=await apiRequest({
+      action:"writing",
+      prompt:teamPrompt
+    });
+
+    const output=typeof data.output==="string"
+      ?data.output
+      :JSON.stringify(data.output,null,2);
+
     report.textContent=output||"The AI Team returned an empty report.";
+
     reportWrap.style.display="block";
-    if(data.usage)renderUsage(data.usage,data.trial);
+
+    if(data.usage){
+      renderUsage(data.usage,data.trial);
+    }
+
     setStatus("teamStatus","Your AI Team report is ready. Review it before taking action.","ok");
+
     await loadAccount();
+
   }catch(error){
+
     setStatus("teamStatus",error.message,"error");
-    if(/login|unauthorized/i.test(error.message)){removeToken();currentUser=null;updateAuthUI();}
+
+    if(/login|unauthorized/i.test(error.message)){
+      removeToken();
+      currentUser=null;
+      updateAuthUI();
+    }
+
   }finally{
+
     setBusy("teamBtn","teamLoading",false,"Ask My AI Team");
-  }
-}
-async function copyTeamReport(){
-  const value=document.getElementById("teamReport").textContent;
-  if(!value)return;
-  try{
-    await navigator.clipboard.writeText(value);
-    setStatus("teamStatus","AI Team report copied to clipboard.","ok");
-  }catch(e){
-    setStatus("teamStatus","Copy is unavailable in this browser. Select and copy the report manually.","error");
+
   }
 }
 
+async function copyTeamReport(){
+
+  const value=document.getElementById("teamReport").textContent;
+
+  if(!value)return;
+
+  try{
+
+    await navigator.clipboard.writeText(value);
+
+    setStatus("teamStatus","AI Team report copied to clipboard.","ok");
+
+  }catch(e){
+
+    setStatus("teamStatus","Copy is unavailable in this browser. Select and copy the report manually.","error");
+
+  }
+}
+
+/* AI IMAGE GENERATOR */
+
 async function generateImage(){
-  if(!currentUser||!getToken()){openAuth("login");return;}
+
+  if(!currentUser||!getToken()){
+    openAuth("login");
+    return;
+  }
+
   const prompt=document.getElementById("imagePrompt").value.trim();
   const ratio=document.getElementById("aspectRatio").value;
-  if(!prompt){setStatus("imageStatus","Please enter an image idea first.","error");return;}
+
+  if(!prompt){
+    setStatus("imageStatus","Please enter an image idea first.","error");
+    return;
+  }
+
   const preview=document.getElementById("imagePreview");
   const downloadRow=document.getElementById("imageDownloadRow");
   const downloadLink=document.getElementById("imageDownload");
+
   downloadRow.style.display="none";
   preview.textContent="Generating your image…";
+
   setBusy("imageBtn","imageLoading",true,"Generate AI Image");
+
   setStatus("imageStatus","Sending image request to BZAT.ai…");
+
   try{
-    const data=await apiRequest({action:"image",prompt:`${prompt}\nAspect ratio: ${ratio}. Create a polished, high-quality image. Avoid unwanted text, logos and watermarks.`});
-    if(data.usage)renderUsage(data.usage,data.trial);
+
+    const data=await apiRequest({
+      action:"image",
+      prompt:`${prompt}
+Aspect ratio: ${ratio}. Create a polished, high-quality image. Avoid unwanted text, logos and watermarks.`
+    });
+
+    if(data.usage){
+      renderUsage(data.usage,data.trial);
+    }
+
     const output=data.output;
-    let imageUrl="",textOutput="";
+
+    let imageUrl="";
+    let textOutput="";
+
     if(typeof output==="string"){
+
       const match=output.match(/https?:\/\/[^\s"'<>]+|data:image\/[a-zA-Z0-9.+-]+;base64,[a-zA-Z0-9+/=]+/);
-      if(match)imageUrl=match[0].replace(/[),.]+$/g,"");
-      else textOutput=output;
-    }else if(Array.isArray(output)){
-      for(const part of output){
-        const candidate=part?.image_url?.url||part?.image_url||part?.url||(part?.type==="image"&&part?.data?`data:${part.mime_type||"image/png"};base64,${part.data}`:"");
-        if(typeof candidate==="string"&&(candidate.startsWith("https://")||candidate.startsWith("http://")||candidate.startsWith("data:image/"))){imageUrl=candidate;break;}
-        if(part?.text)textOutput+=part.text+"\n";
+
+      if(match){
+        imageUrl=match[0].replace(/[),.]+$/g,"");
+      }else{
+        textOutput=output;
       }
-      if(!imageUrl&&!textOutput)textOutput=JSON.stringify(output,null,2);
+
+    }else if(Array.isArray(output)){
+
+      for(const part of output){
+
+        const candidate=
+          part?.image_url?.url||
+          part?.image_url||
+          part?.url||
+          (part?.type==="image"&&part?.data
+            ?`data:${part.mime_type||"image/png"};base64,${part.data}`
+            :"");
+
+        if(
+          typeof candidate==="string"&&
+          (
+            candidate.startsWith("https://")||
+            candidate.startsWith("http://")||
+            candidate.startsWith("data:image/")
+          )
+        ){
+          imageUrl=candidate;
+          break;
+        }
+
+        if(part?.text){
+          textOutput+=part.text+"\n";
+        }
+      }
+
+      if(!imageUrl&&!textOutput){
+        textOutput=JSON.stringify(output,null,2);
+      }
+
     }else if(output&&typeof output==="object"){
+
       imageUrl=output.image_url||output.url||output.image||"";
       textOutput=output.text||output.message||JSON.stringify(output,null,2);
+
     }
+
     if(imageUrl){
+
       preview.innerHTML="";
-      const img=document.createElement("img");img.alt="Generated by BZAT.ai";img.src=imageUrl;preview.appendChild(img);
-      downloadLink.href=imageUrl;downloadRow.style.display="flex";
+
+      const img=document.createElement("img");
+
+      img.alt="Generated by BZAT.ai";
+      img.src=imageUrl;
+
+      preview.appendChild(img);
+
+      downloadLink.href=imageUrl;
+      downloadRow.style.display="flex";
+
       setStatus("imageStatus","Image returned by the AI provider.","ok");
+
     }else{
-      preview.textContent=textOutput||"The provider did not return a displayable image. Check the API response or model configuration.";
+
+      preview.textContent=
+        textOutput||
+        "The provider did not return a displayable image. Check the API response or model configuration.";
+
       setStatus("imageStatus","The API request completed, but no image URL or image data was returned.","error");
+
     }
+
     await loadAccount();
+
   }catch(error){
+
     preview.textContent="Image generation could not be completed.";
+
     setStatus("imageStatus",error.message,"error");
-  }finally{setBusy("imageBtn","imageLoading",false,"Generate AI Image");}
+
+  }finally{
+
+    setBusy("imageBtn","imageLoading",false,"Generate AI Image");
+
+  }
 }
+
+/* API HEALTH CHECK */
+
 async function checkApi(){
+
   try{
-    const response=await fetch(API_BASE,{method:"GET"});
+
+    const response=await fetch(API_BASE,{
+      method:"GET"
+    });
+
     const data=await response.json();
-    if(!response.ok||!data.success)throw new Error("API health check failed.");
+
+    if(!response.ok||!data.success){
+      throw new Error("API health check failed.");
+    }
+
     return data;
-  }catch(e){return null;}
+
+  }catch(e){
+
+    return null;
+
+  }
 }
+
+/* PAGE INITIALIZATION */
+
 document.getElementById("year").textContent=new Date().getFullYear();
-document.getElementById("authModal").addEventListener("click",e=>{if(e.target.id==="authModal")closeAuth();});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeAuth();});
+
+document.getElementById("authModal").addEventListener("click",e=>{
+  if(e.target.id==="authModal"){
+    closeAuth();
+  }
+});
+
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closeAuth();
+  }
+});
+
 (async function init(){
+
   const health=await checkApi();
-  if(!health)setStatus("accountStatus","Could not reach the BZAT.ai API. Sign-in and generation may be unavailable until the worker is online.","error");
-  if(getToken())await loadAccount();
-  else updateAuthUI();
+
+  if(!health){
+    setStatus(
+      "accountStatus",
+      "Could not reach the BZAT.ai API. Sign-in and generation may be unavailable until the worker is online.",
+      "error"
+    );
+  }
+
+  if(getToken()){
+    await loadAccount();
+  }else{
+    updateAuthUI();
+  }
+
 })();
+
 </script>
 </body>
 </html>
