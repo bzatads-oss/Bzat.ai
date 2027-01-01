@@ -380,34 +380,14 @@ async function runVirtualTeam(){
   setBusy("teamBtn","teamLoading",true,"Ask My AI Team");
   setStatus("teamStatus","Your five AI specialists are preparing one coordinated report…");
   const teamPrompt=`Act as a coordinated virtual business team supporting the founder of BZAT.ai. Analyze the task and produce a practical, specific report. Do not claim to have performed external actions or accessed live data. Clearly label assumptions and avoid invented statistics.
-
-USER TASK:
-${task}
-
-Write the report using these exact sections:
-
-1. AI MANAGER
-Clarify the goal, priorities, risks and recommended workflow.
-
-2. CONTENT WRITER
-Provide ready-to-use content or drafts relevant to the task.
-
-3. MARKETING MANAGER
-Suggest target audience, positioning, channels and a practical campaign.
-
-4. SEO SPECIALIST
-Provide search intent, keyword ideas, title, meta description and on-page recommendations where relevant.
-
 5. CUSTOMER SUPPORT
-Provide likely customer questions and helpful response drafts.
-
+Provide likely online shopping customer questions and helpful response drafts.
 6. CEO BRIEFING
-Summarize the best decision and explain why.
-
+Summarize the best business decision and explain why.
 7. NEXT STEPS
-List concrete actions in priority order. Distinguish recommendations from actions that the founder must personally perform.
-
+List practical actions in priority order. Clearly distinguish recommendations from actions the founder must perform.
 Use clear headings, useful detail and the user's language where appropriate.`;
+</CodeBlock>
   try{
     const data=await apiRequest({action:"writing",prompt:teamPrompt});
     const output=typeof data.output==="string"?data.output:JSON.stringify(data.output,null,2);
